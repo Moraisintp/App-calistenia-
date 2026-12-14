@@ -54,6 +54,26 @@
       padding: 14px;
     }
 
+    /* Toast Feedback */
+    #toastMsg {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      z-index: 120;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
     /* Header & Brand Logo */
     .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -142,7 +162,7 @@
     }
 
     .btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .btn-primary {
@@ -150,10 +170,6 @@
       border-color: var(--primary);
       color: #042f2e;
       font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
     }
 
     .btn-accent {
@@ -565,6 +581,7 @@
       border-radius: 16px;
       border: 1.5px solid var(--primary);
       box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+      background: #064e3b;
     }
 
     .date-config-row {
@@ -750,39 +767,38 @@
       margin-bottom: 8px;
     }
 
-    .hidden {
-      display: none !important;
+    .code-copy-box {
+      width: 100%;
+      background: #090e1a;
+      color: #38bdf8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      margin-top: 6px;
     }
 
-    #errorBanner {
-      background: #7f1d1d;
-      color: #fecaca;
-      padding: 10px 14px;
-      font-size: 0.8rem;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      display: none;
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
 
-  <div class="container" id="appRoot">
-    <div id="errorBanner"></div>
+  <div id="toastMsg"></div>
 
+  <div class="container" id="appRoot">
     <!-- Top Header -->
     <header class="topbar">
       <div class="topbar-row">
         <div class="brand-wrap">
           <div class="app-logo-badge" title="Logo FullBody 6S">
             <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
-              <!-- Barra fixa superior -->
               <rect x="8" y="10" width="48" height="4.5" rx="2.25" fill="#38bdf8"/>
               <rect x="13" y="10" width="3.5" height="12" rx="1.5" fill="#38bdf8"/>
               <rect x="47.5" y="10" width="3.5" height="12" rx="1.5" fill="#38bdf8"/>
-              <!-- Raio de energia central -->
               <path d="M35 17L24 34H32L29 47L40 30H32L35 17Z" fill="#10b981"/>
-              <!-- Haltere inferior -->
               <rect x="14" y="51" width="36" height="4" rx="2" fill="#f8fafc"/>
               <rect x="10" y="46" width="5" height="14" rx="2" fill="#10b981"/>
               <rect x="49" y="46" width="5" height="14" rx="2" fill="#10b981"/>
@@ -840,4 +856,1466 @@
             <h2 id="currentSessionTitle">
               Sessão #1 <span class="badge badge-a">Full Body A</span>
             </h2>
-            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;" id="curr
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;" id="currentSessionDateInfo">
+              Previsto para hoje
+            </p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" data-action="open-active-mode">
+              ▶️ Modo Treino Ativo
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCompleteSession" data-action="toggle-session-done">
+              ✅ Concluir Sessão
+            </button>
+          </div>
+        </div>
+
+        <div class="session-scroller" id="sessionScroller"></div>
+      </div>
+
+      <!-- Warmup Card -->
+      <div class="warmup-card">
+        <div class="warmup-top" data-action="toggle-warmup">
+          <h3>🔥 Aquecimento Articular Rápido (4 min — Obrigatório)</h3>
+          <span style="font-size:0.78rem;color:var(--text-muted);" id="warmupArrow">▼ Abrir</span>
+        </div>
+        <div class="warmup-list" id="warmupList">
+          <div class="warm-item" data-action="toggle-warm-item" data-idx="0">
+            <span>1. 20 Polichinelos leves (elevar temperatura)</span>
+            <span>[ ]</span>
+          </div>
+          <div class="warm-item" data-action="toggle-warm-item" data-idx="1">
+            <span>2. 10 Rotações de ombros frente/trás + escápulas</span>
+            <span>[ ]</span>
+          </div>
+          <div class="warm-item" data-action="toggle-warm-item" data-idx="2">
+            <span>3. 10 Agachamentos livres bem lentos</span>
+            <span>[ ]</span>
+          </div>
+          <div class="warm-item" data-action="toggle-warm-item" data-idx="3">
+            <span>4. 15s Prancha isométrica ativando abdômen</span>
+            <button type="button" class="btn btn-warn btn-sm" data-action="start-timer" data-sec="15">⏱️ 15s</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise Cards Container -->
+      <div class="exercise-list" id="exerciseList"></div>
+    </section>
+
+    <!-- TAB 2: HISTORY & DATES VIEW -->
+    <section id="tab-history" class="hidden">
+      <div class="card-box">
+        <h3>📅 Controle de Início e Sequência Dia Sim, Dia Não</h3>
+        <p style="font-size:0.8rem;color:var(--text-muted);">
+          O calendário calcula automaticamente um dia de treino e um dia de descanso (48h) a partir da data inicial.
+        </p>
+        <div class="date-config-row">
+          <label style="font-size:0.8rem;font-weight:700;">Data de Início (Sessão #1):</label>
+          <input type="date" id="startDateInput" class="date-input" />
+          <button type="button" class="btn btn-primary btn-sm" data-action="set-start-today">Usar Hoje</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>📊 Linha do Tempo das 24 Sessões</h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);">
+          Toque em qualquer sessão para abrir ou registrar a data exata em que você treinou.
+        </p>
+        <div class="history-grid" id="historyGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GUIDE & PWA EXPORT -->
+    <section id="tab-guide" class="hidden">
+      <div class="card-box">
+        <h3>🎨 Ícone Exclusivo na Tela Inicial (Android & iOS)</h3>
+        <div class="logo-preview-card">
+          <img id="logoPreviewImg" alt="Ícone do Aplicativo FullBody 6S" />
+          <div>
+            <div style="font-weight:800;font-size:0.92rem;color:#fff;">FullBody 6S • Iron Emblem</div>
+            <p style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">
+              Ícone gerado em alta resolução (PNG 512×512) para destacar no menu do seu celular.
+            </p>
+          </div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
+          Para o navegador instalar com essa logo oficial e funcionar offline no GitHub Pages, coloque <strong>index.html</strong>, <strong>manifest.json</strong> e <strong>sw.js</strong> na mesma pasta do repositório:
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" data-action="install-app">📲 Instalar Agora</button>
+          <button type="button" class="btn btn-accent" data-action="download-pwa-files">⬇️ Baixar manifest.json e sw.js</button>
+          <button type="button" class="btn btn-sm" data-action="download-logo-png">🖼️ Baixar Logo PNG</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>🎯 Regras de Progressão (Semanas 1 a 6)</h3>
+        <div class="checklist-steps">
+          <div class="step-box">
+            <strong>Sessões 1 a 8 (Semanas 1–2):</strong> Pare cada série deixando 2 repetições na reserva. Não vá até a falha para não esgotar sua disposição.
+          </div>
+          <div class="step-box">
+            <strong>Sessões 9 a 24 (Semanas 3–6):</strong> Quando bater o teto de repetições (ex.: 12 reps) nas 3 séries com postura limpa, aumente 1 kg a 2 kg por lado.
+          </div>
+          <div class="step-box">
+            <strong>Fita de Suspensão na Barra Fixa:</strong> No Full Body B, use pegada supinada (palmas para você) na fita presa à barra da porta para ganhar força de puxada e bíceps.
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>💾 Backup dos Seus Dados</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn btn-sm" data-action="export-backup">📤 Exportar Progresso (JSON)</button>
+          <button type="button" class="btn btn-danger btn-sm" data-action="reset-all">🗑️ Zerar Todo Histórico</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Rest Timer -->
+  <div class="timer-bar">
+    <div class="timer-inner">
+      <div>
+        <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;">Descanso / Prancha</div>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+      </div>
+      <div class="timer-presets">
+        <button type="button" class="btn btn-sm" data-action="start-timer" data-sec="30">30s</button>
+        <button type="button" class="btn btn-warn btn-sm" data-action="start-timer" data-sec="40">40s</button>
+        <button type="button" class="btn btn-accent btn-sm" data-action="start-timer" data-sec="60">60s</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="start-timer" data-sec="90">90s</button>
+        <button type="button" class="btn btn-danger btn-sm" data-action="stop-timer">Parar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: EXERCISE ANIMATION & VIDEO -->
+  <div class="modal-backdrop" id="execModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="ex-tag" id="execModalTag">EQUIPAMENTO</span>
+          <h3 id="execModalTitle" style="font-size:1.05rem;font-weight:800;margin-top:2px;">Exercício</h3>
+          <p id="execModalMeta" style="font-size:0.78rem;color:var(--text-muted);">3 x 10–12</p>
+        </div>
+        <button type="button" class="btn btn-sm" data-action="close-exec-modal">✕ Fechar</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="execCanvas" width="480" height="210"></canvas>
+        <div class="phase-bar-bg">
+          <div class="phase-bar-fill" id="execPhaseBar"></div>
+        </div>
+        <div class="phase-text" id="execPhaseText">Preparando movimento...</div>
+      </div>
+
+      <div class="checklist-steps" id="execModalSteps"></div>
+
+      <div class="yt-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+          <strong style="font-size:0.82rem;">🎥 Vídeo de Referência (YouTube)</strong>
+          <a id="ytExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            Abrir no YouTube ↗
+          </a>
+        </div>
+        <div id="ytEmbedContainer"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <input type="text" id="customYtInput" class="date-input" style="flex:1;font-size:0.78rem;" placeholder="Cole link do YouTube para salvar neste exercício..." />
+          <button type="button" class="btn btn-primary btn-sm" data-action="save-custom-yt">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ACTIVE WORKOUT MODE -->
+  <div class="modal-backdrop" id="activeModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-a" id="activeStepBadge">Exercício 1 de 6</span>
+          <h3 id="activeExTitle" style="font-size:1.1rem;font-weight:800;margin-top:4px;">Supino Reto</h3>
+          <p id="activeExMeta" style="font-size:0.8rem;color:var(--text-muted);">3 x 10–12 • Carga: 4–6 kg</p>
+        </div>
+        <button type="button" class="btn btn-sm" data-action="close-active-modal">✕ Sair</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="activeCanvas" width="480" height="210"></canvas>
+        <div class="phase-bar-bg">
+          <div class="phase-bar-fill" id="activePhaseBar"></div>
+        </div>
+        <div class="phase-text" id="activePhaseText">Movimento contínuo</div>
+      </div>
+
+      <div style="background:var(--surface-2);padding:10px;border-radius:10px;margin-bottom:12px;">
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px;">Toque na série concluída (dispara descanso de 60s):</div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:center;" id="activeSetsContainer"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <button type="button" class="btn" data-action="active-prev">← Anterior</button>
+        <button type="button" class="btn btn-primary" data-action="active-next">Próximo Exercício →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: INSTALL GUIDE -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-size:1.05rem;font-weight:800;">📲 Como Instalar com a Logo Oficial</h3>
+        <button type="button" class="btn btn-sm" data-action="close-install-modal">✕ Fechar</button>
+      </div>
+      <div class="checklist-steps">
+        <div class="step-box">
+          <strong>1. Abra no Chrome ou Safari:</strong> Se você abriu o link dentro do app do GitHub ou WhatsApp, toque nos <strong>3 pontinhos (⋮)</strong> e escolha <strong>"Abrir no Chrome"</strong> primeiro.
+        </div>
+        <div class="step-box">
+          <strong>2. Adicione à Tela Inicial:</strong> No Chrome, toque nos <strong>3 pontinhos (⋮)</strong> → <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar aplicativo"</strong>. No iPhone (Safari), toque em <strong>Compartilhar</strong> → <strong>"Adicionar à Tela de Início"</strong>.
+        </div>
+        <div class="step-box">
+          <strong>3. Arquivos para o GitHub Pages:</strong> Baixe ou copie o <code>manifest.json</code> e o <code>sw.js</code> para a mesma pasta do <code>index.html</code> no repositório.
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" data-action="download-pwa-files">⬇️ Baixar manifest.json e sw.js</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var t = document.getElementById("toastMsg");
+        if (!t) return;
+        t.textContent = msg;
+        t.style.display = "block";
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.style.display = "none";
+        }, 3200);
+      }
+
+      var EXERCISES_A = [
+        {
+          id: "a1",
+          type: "supino",
+          tag: "BANCO RETO • PEITO",
+          name: "1. Supino Reto com Halteres",
+          sets: 3,
+          reps: "10–12 reps",
+          defaultLoad: "4–6 kg/lado",
+          ytQuery: "supino reto com halteres execucao correta",
+          steps: [
+            "Posição: Deite no banco reto, pés firmes no chão e escápulas encaixadas.",
+            "Movimento: Desça os halteres controlando em 3s até a linha do peito (cotovelos a ~45°) e empurre em 1s.",
+            "Evite: Bater os halteres no topo ou abrir demais os cotovelos."
+          ]
+        },
+        {
+          id: "a2",
+          type: "serrote",
+          tag: "BANCO RETO • COSTAS",
+          name: "2. Remada Serrote Unilateral",
+          sets: 3,
+          reps: "10–12 reps/lado",
+          defaultLoad: "5–8 kg",
+          ytQuery: "remada unilateral serrote com halter no banco",
+          steps: [
+            "Posição: Apoie um joelho e a mesma mão no banco, coluna reta.",
+            "Movimento: Puxe o halter em direção ao quadril (não ao ombro), esmagando as costas.",
+            "Evite: Girar o tronco para roubar o peso."
+          ]
+        },
+        {
+          id: "a3",
+          type: "agachamento",
+          tag: "HALTER • PERNAS & CORE",
+          name: "3. Agachamento Globet com Halter",
+          sets: 3,
+          reps: "10–12 reps",
+          defaultLoad: "6–10 kg total",
+          ytQuery: "agachamento goblet com halter execucao",
+          steps: [
+            "Posição: Segure 1 halter junto ao peito com os dois braços e pés na largura dos ombros.",
+            "Movimento: Desça empurrando o quadril para trás e mantendo o peito aberto; suba empurrando o chão.",
+            "Evite: Deixar os joelhos caírem para dentro."
+          ]
+        },
+        {
+          id: "a4",
+          type: "rosca_direta",
+          tag: "BARRA / HALTER • BÍCEPS",
+          name: "4. Rosca Direta com Barra ou Halteres",
+          sets: 3,
+          reps: "10–12 reps",
+          defaultLoad: "3–4 kg/lado",
+          ytQuery: "rosca direta com halteres postura correta",
+          steps: [
+            "Posição: Em pé, abdômen contraído e cotovelos travados ao lado das costelas.",
+            "Movimento: Suba o peso contraindo o bíceps sem jogar os cotovelos para frente; desça em 3s.",
+            "Evite: Balançar a lombar para impulsionar a subida."
+          ]
+        },
+        {
+          id: "a5",
+          type: "infra",
+          tag: "CHÃO / BANCO • ABDÔMEN INFERIOR",
+          name: "5. Abdominal Infra (Elevação de Pernas)",
+          sets: 3,
+          reps: "10–15 reps",
+          defaultLoad: "Peso corporal",
+          ytQuery: "abdominal infra no chao execucao correta",
+          steps: [
+            "Posição: Deitado de costas, mãos ao lado do quadril e lombar colada no chão.",
+            "Movimento: Eleve as pernas (joelhos levemente flexionados) tirando levemente o quadril do chão e desça devagar.",
+            "Evite: Deixar a lombar arquear na descida das pernas."
+          ]
+        },
+        {
+          id: "a6",
+          type: "prancha",
+          tag: "ISOMETRIA • CORE PROFUNDO",
+          name: "6. Prancha Abdominal",
+          sets: 3,
+          reps: "25–40 seg",
+          defaultLoad: "Peso corporal",
+          ytQuery: "prancha abdominal alinhamento correto",
+          steps: [
+            "Posição: Cotovelos abaixo dos ombros, corpo alinhado da cabeça aos calcanhares.",
+            "Movimento: Contraia abdômen e glúteos com força máxima respirando curto.",
+            "Evite: Deixar o quadril cair ou subir demais."
+          ]
+        }
+      ];
+
+      var EXERCISES_B = [
+        {
+          id: "b1",
+          type: "flexao",
+          tag: "BANCO RETO • PEITO & CORE",
+          name: "1. Flexão Inclinada (Mãos no Banco)",
+          sets: 3,
+          reps: "8–12 reps",
+          defaultLoad: "Peso corporal",
+          ytQuery: "flexao de braco inclinada no banco execucao",
+          steps: [
+            "Posição: Mãos apoiadas na borda do banco reto, corpo firme em prancha.",
+            "Movimento: Desça o peito até encostar próximo à borda do banco em 3s e empurre até estender os braços.",
+            "Evite: Quebrar o quadril no meio do movimento."
+          ]
+        },
+        {
+          id: "b2",
+          type: "australiana",
+          tag: "FITA SUSPENSÃO • COSTAS & BÍCEPS",
+          name: "2. Remada Australiana na Fita (Supinada)",
+          sets: 3,
+          reps: "6–10 reps",
+          defaultLoad: "Peso corporal",
+          ytQuery: "remada australiana fita de suspensao pegada supinada",
+          steps: [
+            "Posição: Prenda a fita na barra da porta, segure com as palmas para você e incline o corpo.",
+            "Movimento: Puxe o peito em direção às mãos unindo as escápulas e ativando o bíceps.",
+            "Evite: Encolher os ombros perto das orelhas."
+          ]
+        },
+        {
+          id: "b3",
+          type: "stiff",
+          tag: "HALTERES / BARRA • POSTERIOR",
+          name: "3. Stiff com Halteres ou Barra",
+          sets: 3,
+          reps: "10–12 reps",
+          defaultLoad: "4–6 kg/lado",
+          ytQuery: "stiff com halteres execucao coluna reta",
+          steps: [
+            "Posição: Pés na largura do quadril, joelhos semiflexionados e coluna neutra.",
+            "Movimento: Empurre o quadril para trás descendo os halteres rente às canelas até alongar posterior; suba contraindo glúteos.",
+            "Evite: Arredondar a coluna lombar."
+          ]
+        },
+        {
+          id: "b4",
+          type: "desenvolvimento",
+          tag: "BANCO RETO • OMBROS",
+          name: "4. Desenvolvimento de Ombros Sentado",
+          sets: 3,
+          reps: "10–12 reps",
+          defaultLoad: "3–4 kg/lado",
+          ytQuery: "desenvolvimento de ombros com halteres sentado",
+          steps: [
+            "Posição: Sentado no banco, abdômen firme e halteres na altura das orelhas.",
+            "Movimento: Empurre os halteres para cima sem bater um no outro e desça controlando.",
+            "Evite: Arquear excessivamente as costas."
+          ]
+        },
+        {
+          id: "b5",
+          type: "martelo",
+          tag: "HALTERES • BÍCEPS & ANTEBRAÇO",
+          name: "5. Rosca Martelo com Halteres",
+          sets: 3,
+          reps: "10–12 reps",
+          defaultLoad: "3–5 kg/lado",
+          ytQuery: "rosca martelo com halteres execucao",
+          steps: [
+            "Posição: Pegada neutra (palmas voltadas uma para a outra), cotovelos fixos.",
+            "Movimento: Flexione os cotovelos levando os halteres até a altura do peito e desça lento.",
+            "Evite: Usar impulso dos ombros."
+          ]
+        },
+        {
+          id: "b6",
+          type: "supra",
+          tag: "CHÃO • ABDÔMEN SUPERIOR",
+          name: "6. Abdominal Supra no Chão",
+          sets: 3,
+          reps: "12–15 reps",
+          defaultLoad: "Peso corporal",
+          ytQuery: "abdominal supra no chao execucao correta",
+          steps: [
+            "Posição: Joelhos flexionados, pés no chão e mãos atrás da cabeça sem puxar o pescoço.",
+            "Movimento: Suba tirando apenas as escápulas do chão e soltando todo o ar na contração.",
+            "Evite: Puxar a cabeça com as mãos."
+          ]
+        }
+      ];
+
+      var STORAGE_KEY = "fullbody_6w_pwa_v5";
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function getTodayISO() {
+        var d = new Date();
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+
+      function addDaysISO(isoDate, daysToAdd) {
+        var parts = isoDate.split("-");
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        d.setDate(d.getDate() + daysToAdd);
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+
+      function formatBR(isoDate) {
+        if (!isoDate) return "--/--";
+        var parts = isoDate.split("-");
+        if (parts.length !== 3) return isoDate;
+        return parts[2] + "/" + parts[1];
+      }
+
+      function formatBRFull(isoDate) {
+        if (!isoDate) return "--/--/----";
+        var parts = isoDate.split("-");
+        if (parts.length !== 3) return isoDate;
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var days = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+        return days[d.getDay()] + ", " + parts[2] + "/" + parts[1] + "/" + parts[0];
+      }
+
+      function loadState() {
+        var base = {
+          startDate: getTodayISO(),
+          selectedSession: 1,
+          sessions: {},
+          customYt: {},
+          warmups: [false, false, false, false]
+        };
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fullbody_6w_pwa_v4") || localStorage.getItem("fullbody_6w_pwa_v3");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              base.startDate = parsed.startDate || base.startDate;
+              base.selectedSession = parsed.selectedSession || 1;
+              base.sessions = parsed.sessions || {};
+              base.customYt = parsed.customYt || {};
+              base.warmups = Array.isArray(parsed.warmups) ? parsed.warmups : base.warmups;
+            }
+          }
+        } catch (err) {}
+        return base;
+      }
+
+      var state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      function getSessionType(sessNum) {
+        return sessNum % 2 === 1 ? "A" : "B";
+      }
+
+      function getExercisesForSession(sessNum) {
+        return getSessionType(sessNum) === "A" ? EXERCISES_A : EXERCISES_B;
+      }
+
+      function getSessionData(sessNum) {
+        if (!state.sessions[sessNum]) {
+          state.sessions[sessNum] = {
+            done: false,
+            completedDate: null,
+            sets: {},
+            loads: {},
+            reps: {}
+          };
+        }
+        return state.sessions[sessNum];
+      }
+
+      function getPlannedDate(sessNum) {
+        return addDaysISO(state.startDate, (sessNum - 1) * 2);
+      }
+
+      // Safe Rounded Rect Helper (100% compatible with all Android WebViews & Safari)
+      function fillRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function generateAppIconDataUrl(size) {
+        try {
+          var c = document.createElement("canvas");
+          c.width = size;
+          c.height = size;
+          var ctx = c.getContext("2d");
+          var s = size / 512;
+
+          var grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, "#064e3b");
+          grad.addColorStop(0.55, "#0f172a");
+          grad.addColorStop(1, "#020617");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          ctx.strokeStyle = "#10b981";
+          ctx.lineWidth = 14 * s;
+          ctx.strokeRect(18 * s, 18 * s, (512 - 36) * s, (512 - 36) * s);
+
+          ctx.fillStyle = "#38bdf8";
+          fillRoundedRect(ctx, 84 * s, 76 * s, 344 * s, 26 * s, 13 * s);
+          ctx.fillRect(118 * s, 76 * s, 22 * s, 68 * s);
+          ctx.fillRect(372 * s, 76 * s, 22 * s, 68 * s);
+
+          ctx.fillStyle = "#10b981";
+          ctx.beginPath();
+          ctx.moveTo(282 * s, 126 * s);
+          ctx.lineTo(192 * s, 266 * s);
+          ctx.lineTo(256 * s, 266 * s);
+          ctx.lineTo(230 * s, 376 * s);
+          ctx.lineTo(324 * s, 232 * s);
+          ctx.lineTo(258 * s, 232 * s);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#f8fafc";
+          fillRoundedRect(ctx, 126 * s, 408 * s, 260 * s, 22 * s, 11 * s);
+
+          ctx.fillStyle = "#10b981";
+          fillRoundedRect(ctx, 92 * s, 376 * s, 36 * s, 86 * s, 10 * s);
+          fillRoundedRect(ctx, 384 * s, 376 * s, 36 * s, 86 * s, 10 * s);
+
+          ctx.fillStyle = "#f59e0b";
+          fillRoundedRect(ctx, 354 * s, 136 * s, 84 * s, 46 * s, 12 * s);
+          ctx.fillStyle = "#090e1a";
+          ctx.font = "bold " + Math.round(28 * s) + "px Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("6S", 396 * s, 160 * s);
+
+          return c.toDataURL("image/png");
+        } catch (err) {
+          return "";
+        }
+      }
+
+      var ICON_192_PNG = generateAppIconDataUrl(192);
+      var ICON_512_PNG = generateAppIconDataUrl(512);
+
+      // PWA Install Prompt Capture
+      var deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        var btn = document.getElementById("btnInstallHeader");
+        if (btn) btn.textContent = "📲 Instalar Agora";
+      });
+
+      function triggerInstall() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then(function () {
+            deferredInstallPrompt = null;
+          });
+        } else {
+          document.getElementById("installModal").classList.add("open");
+        }
+      }
+
+      // Wake Lock
+      var wakeLockObj = null;
+      function toggleWakeLock() {
+        var btn = document.getElementById("btnWakeLock");
+        if (!("wakeLock" in navigator)) {
+          showToast("Navegador não suporta Wake Lock automático.");
+          return;
+        }
+        if (wakeLockObj) {
+          wakeLockObj.release().then(function () {
+            wakeLockObj = null;
+            btn.classList.remove("wake-active");
+            btn.textContent = "☀️ Tela Acesa: OFF";
+            showToast("Bloqueio de tela liberado.");
+          }).catch(function () {
+            wakeLockObj = null;
+            btn.classList.remove("wake-active");
+            btn.textContent = "☀️ Tela Acesa: OFF";
+          });
+        } else {
+          navigator.wakeLock.request("screen").then(function (lock) {
+            wakeLockObj = lock;
+            btn.classList.add("wake-active");
+            btn.textContent = "☀️ Tela Acesa: ON";
+            showToast("Tela mantida acesa durante o treino!");
+            lock.addEventListener("release", function () {
+              wakeLockObj = null;
+              btn.classList.remove("wake-active");
+              btn.textContent = "☀️ Tela Acesa: OFF";
+            });
+          }).catch(function () {
+            showToast("Abra no Chrome (fora de preview) para ativar Tela Acesa.");
+          });
+        }
+      }
+
+      // Rest Timer
+      var timerInterval = null;
+      var timerRemaining = 0;
+
+      function updateTimerUI() {
+        var el = document.getElementById("timerDisplay");
+        if (!el) return;
+        var mins = pad2(Math.floor(timerRemaining / 60));
+        var secs = pad2(timerRemaining % 60);
+        el.textContent = mins + ":" + secs;
+        if (timerRemaining > 0) {
+          el.classList.add("running");
+        } else {
+          el.classList.remove("running");
+        }
+      }
+
+      function beepFinish() {
+        try {
+          if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            var ctx = new Ctx();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = 880;
+            gain.gain.value = 0.15;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            setTimeout(function () {
+              osc.stop();
+              ctx.close();
+            }, 350);
+          }
+        } catch (e) {}
+      }
+
+      function startTimer(seconds) {
+        stopTimer();
+        timerRemaining = Number(seconds) || 60;
+        updateTimerUI();
+        showToast("Cronômetro iniciado: " + timerRemaining + "s");
+        timerInterval = setInterval(function () {
+          timerRemaining -= 1;
+          if (timerRemaining <= 0) {
+            timerRemaining = 0;
+            updateTimerUI();
+            stopTimer();
+            beepFinish();
+            showToast("⏰ Tempo concluído! Próxima série.");
+          } else {
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerRemaining = 0;
+        updateTimerUI();
+      }
+
+      // Biomechanical 60 FPS Canvas Animator
+      var animFrameId = null;
+
+      function startCanvasAnimation(canvasId, barId, textId, exType) {
+        stopCanvasAnimation();
+        var canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var startTime = performance.now();
+
+        function drawFrame(now) {
+          var elapsed = (now - startTime) / 1000;
+          var cycle = (elapsed % 3.2) / 3.2;
+          var p = 0.5 - 0.5 * Math.cos(cycle * Math.PI * 2);
+
+          var bar = document.getElementById(barId);
+          var txt = document.getElementById(textId);
+          if (bar) bar.style.width = Math.round(p * 100) + "%";
+          if (txt) {
+            if (exType === "prancha") {
+              txt.textContent = "Isometria ativa • Contraia abdômen e glúteos (" + Math.floor(elapsed % 40) + "s)";
+            } else if (cycle < 0.5) {
+              txt.textContent = "Fase 1: Contração / Subida controlada";
+            } else {
+              txt.textContent = "Fase 2: Retorno lento (controle excêntrico 3s)";
+            }
+          }
+
+          var w = canvas.width;
+          var h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(40, 175);
+          ctx.lineTo(w - 40, 175);
+          ctx.stroke();
+
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          function drawBench(bx, by, bw) {
+            ctx.fillStyle = "#334155";
+            ctx.fillRect(bx, by, bw, 10);
+            ctx.fillRect(bx + 14, by + 10, 8, 175 - (by + 10));
+            ctx.fillRect(bx + bw - 22, by + 10, 8, 175 - (by + 10));
+          }
+
+          function drawJoint(x, y, r, color) {
+            ctx.fillStyle = color || "#38bdf8";
+            ctx.beginPath();
+            ctx.arc(x, y, r || 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          function drawLimb(x1, y1, x2, y2, color, width) {
+            ctx.strokeStyle = color || "#e2e8f0";
+            ctx.lineWidth = width || 7;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+
+          if (exType === "supino") {
+            drawBench(130, 132, 200);
+            drawLimb(155, 124, 265, 124, "#94a3b8", 10);
+            drawJoint(142, 118, 12, "#cbd5e1");
+            drawLimb(265, 124, 315, 128, "#64748b", 8);
+            drawLimb(315, 128, 322, 172, "#64748b", 8);
+            ctx.fillStyle = "rgba(16, 185, 129, 0.35)";
+            ctx.beginPath();
+            ctx.ellipse(185, 118, 22, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            var handY = 114 - p * 54;
+            var elbowX = 165 - p * 12;
+            var elbowY = 128 - p * 34;
+            drawLimb(178, 122, elbowX, elbowY, "#10b981", 7);
+            drawLimb(elbowX, elbowY, 178, handY, "#10b981", 7);
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(164, handY - 6, 28, 12);
+          } else if (exType === "flexao") {
+            drawBench(280, 125, 110);
+            var dip = p * 26;
+            var shoulderX = 292 + dip * 0.3;
+            var shoulderY = 82 + dip;
+            drawLimb(135, 172, shoulderX, shoulderY, "#94a3b8", 10);
+            drawJoint(shoulderX + 16, shoulderY - 10, 11, "#cbd5e1");
+            drawLimb(shoulderX, shoulderY, 298, 124, "#10b981", 7);
+            drawJoint(shoulderX, shoulderY, 5, "#10b981");
+          } else if (exType === "serrote") {
+            drawBench(140, 130, 190);
+            drawLimb(180, 95, 285, 95, "#94a3b8", 10);
+            drawJoint(300, 92, 11, "#cbd5e1");
+            drawLimb(280, 95, 280, 128, "#64748b", 7);
+            drawLimb(185, 95, 185, 128, "#64748b", 8);
+            drawLimb(175, 95, 150, 172, "#64748b", 8);
+            var pullY = 148 - p * 48;
+            drawLimb(265, 96, 235, pullY - 12, "#10b981", 7);
+            drawLimb(235, pullY - 12, 255, pullY, "#10b981", 7);
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(243, pullY - 5, 24, 10);
+          } else if (exType === "australiana") {
+            ctx.strokeStyle = "#475569";
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(270, 22);
+            ctx.lineTo(350, 22);
+            ctx.stroke();
+            var pull = p * 42;
+            var shX = 250 + pull * 0.7;
+            var shY = 112 - pull * 0.65;
+            drawLimb(310, 22, shX + 15, shY - 8, "#f59e0b", 3);
+            drawLimb(135, 172, shX, shY, "#94a3b8", 10);
+            drawJoint(shX + 14, shY - 12, 11, "#cbd5e1");
+            drawLimb(shX, shY, shX + 15, shY - 8, "#10b981", 7);
+          } else if (exType === "agachamento") {
+            var squat = p * 52;
+            var hipX = 225 - squat * 0.45;
+            var hipY = 102 + squat * 0.75;
+            var kneeX = 248 + squat * 0.25;
+            var kneeY = 138 + squat * 0.25;
+            var shX2 = 232 - squat * 0.15;
+            var shY2 = 52 + squat * 0.75;
+            drawLimb(235, 173, kneeX, kneeY, "#94a3b8", 8);
+            drawLimb(kneeX, kneeY, hipX, hipY, "#10b981", 9);
+            drawLimb(hipX, hipY, shX2, shY2, "#94a3b8", 10);
+            drawJoint(shX2, shY2 - 14, 11, "#cbd5e1");
+            drawLimb(shX2, shY2 + 6, shX2 + 22, shY2 + 16, "#10b981", 7);
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(shX2 + 16, shY2 + 8, 14, 16);
+          } else if (exType === "stiff") {
+            var bend = p * 0.85;
+            var hipX3 = 215 - p * 18;
+            var hipY3 = 104;
+            var shX3 = hipX3 + Math.sin(bend) * 52;
+            var shY3 = hipY3 - Math.cos(bend) * 52;
+            drawLimb(220, 173, hipX3, hipY3, "#10b981", 9);
+            drawLimb(hipX3, hipY3, shX3, shY3, "#94a3b8", 10);
+            drawJoint(shX3 + 6, shY3 - 12, 11, "#cbd5e1");
+            drawLimb(shX3, shY3 + 4, shX3 + 4, shY3 + 46, "#10b981", 7);
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(shX3 - 6, shY3 + 42, 20, 10);
+          } else if (exType === "rosca_direta" || exType === "martelo") {
+            drawLimb(235, 173, 235, 104, "#64748b", 9);
+            drawLimb(235, 104, 235, 52, "#94a3b8", 10);
+            drawJoint(235, 37, 11, "#cbd5e1");
+            var elX = 237;
+            var elY = 82;
+            drawLimb(235, 56, elX, elY, "#10b981", 7);
+            var ang = (0.35 - p * 1.45);
+            var hX = elX + Math.cos(ang) * 34;
+            var hY = elY + Math.sin(ang) * 34;
+            drawLimb(elX, elY, hX, hY, "#10b981", 7);
+            ctx.fillStyle = exType === "martelo" ? "#f59e0b" : "#38bdf8";
+            ctx.beginPath();
+            ctx.arc(hX, hY, 7, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (exType === "desenvolvimento") {
+            drawBench(205, 125, 65);
+            drawLimb(232, 124, 232, 72, "#94a3b8", 10);
+            drawJoint(232, 57, 11, "#cbd5e1");
+            drawLimb(232, 124, 265, 126, "#64748b", 8);
+            drawLimb(265, 126, 268, 173, "#64748b", 8);
+            var pressY = 66 - p * 38;
+            drawLimb(232, 75, 252, pressY + 12, "#10b981", 7);
+            drawLimb(252, pressY + 12, 244, pressY, "#10b981", 7);
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(232, pressY - 5, 24, 9);
+          } else if (exType === "infra") {
+            drawLimb(145, 166, 235, 166, "#94a3b8", 10);
+            drawJoint(130, 162, 11, "#cbd5e1");
+            var legAng = -0.15 - p * 1.15;
+            var footX2 = 235 + Math.cos(legAng) * 78;
+            var footY2 = 166 + Math.sin(legAng) * 78;
+            drawLimb(235, 166, footX2, footY2, "#10b981", 8);
+          } else if (exType === "supra") {
+            var crunch = p * 0.55;
+            var shX4 = 225 - Math.cos(crunch) * 58;
+            var shY4 = 166 - Math.sin(crunch) * 58;
+            drawLimb(225, 166, shX4, shY4, "#10b981", 10);
+            drawJoint(shX4 - 12, shY4 - 6, 11, "#cbd5e1");
+            drawLimb(225, 166, 265, 132, "#64748b", 8);
+            drawLimb(265, 132, 295, 172, "#64748b", 8);
+          } else {
+            var pulse = Math.sin(elapsed * 4) * 2;
+            drawLimb(135, 170, 315, 134 + pulse, "#10b981", 10);
+            drawJoint(332, 128 + pulse, 11, "#cbd5e1");
+            drawLimb(310, 136 + pulse, 310, 171, "#38bdf8", 7);
+            drawLimb(310, 171, 330, 171, "#38bdf8", 7);
+          }
+
+          animFrameId = requestAnimationFrame(drawFrame);
+        }
+
+        animFrameId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopCanvasAnimation() {
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+      }
+
+      function parseYouTubeId(url) {
+        if (!url) return null;
+        var reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        var match = url.match(reg);
+        return match ? match[1] : null;
+      }
+
+      var currentExecEx = null;
+      var activeExIndex = 0;
+
+      function openExecModal(exId) {
+        var list = getExercisesForSession(state.selectedSession);
+        var ex = list.find(function (item) { return item.id === exId; });
+        if (!ex) return;
+        currentExecEx = ex;
+
+        document.getElementById("execModalTag").textContent = ex.tag;
+        document.getElementById("execModalTitle").textContent = ex.name;
+        document.getElementById("execModalMeta").textContent = ex.sets + " séries • " + ex.reps + " • Sugestão: " + ex.defaultLoad;
+
+        var stepsHtml = ex.steps.map(function (st) {
+          return '<div class="step-box">' + st + "</div>";
+        }).join("");
+        document.getElementById("execModalSteps").innerHTML = stepsHtml;
+
+        var savedUrl = state.customYt[ex.id] || "";
+        document.getElementById("customYtInput").value = savedUrl;
+        renderYtBox(ex, savedUrl);
+
+        document.getElementById("execModal").classList.add("open");
+        startCanvasAnimation("execCanvas", "execPhaseBar", "execPhaseText", ex.type);
+      }
+
+      function renderYtBox(ex, url) {
+        var link = document.getElementById("ytExternalLink");
+        var container = document.getElementById("ytEmbedContainer");
+        var vidId = parseYouTubeId(url);
+        if (vidId) {
+          link.href = "[https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=)" + vidId;
+          container.innerHTML =
+            '<iframe class="yt-frame" src="[https://www.youtube-nocookie.com/embed/](https://www.youtube-nocookie.com/embed/)' +
+            vidId +
+            '" title="Vídeo de execução" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        } else {
+          link.href = "[https://www.youtube.com/results?search_query=](https://www.youtube.com/results?search_query=)" + encodeURIComponent(ex.ytQuery);
+          container.innerHTML =
+            '<div style="background:var(--surface-2);padding:12px;border-radius:10px;font-size:0.78rem;color:var(--text-muted);text-align:center;">' +
+            'Toque em <strong>"Abrir no YouTube ↗"</strong> acima para assistir gratuitamente ou cole um link direto abaixo para incorporar aqui.' +
+            "</div>";
+        }
+      }
+
+      function closeExecModal() {
+        stopCanvasAnimation();
+        document.getElementById("execModal").classList.remove("open");
+      }
+
+      function openActiveMode(startIdx) {
+        activeExIndex = typeof startIdx === "number" ? startIdx : 0;
+        renderActiveMode();
+        document.getElementById("activeModal").classList.add("open");
+      }
+
+      function renderActiveMode() {
+        var list = getExercisesForSession(state.selectedSession);
+        if (activeExIndex < 0) activeExIndex = 0;
+        if (activeExIndex >= list.length) activeExIndex = list.length - 1;
+
+        var ex = list[activeExIndex];
+        var sData = getSessionData(state.selectedSession);
+        var setArr = sData.sets[ex.id] || [false, false, false];
+        var loadVal = sData.loads[ex.id] || ex.defaultLoad;
+
+        document.getElementById("activeStepBadge").textContent = "Exercício " + (activeExIndex + 1) + " de " + list.length;
+        document.getElementById("activeExTitle").textContent = ex.name;
+        document.getElementById("activeExMeta").textContent = ex.sets + " séries • " + ex.reps + " • Carga: " + loadVal;
+
+        var ballsHtml = "";
+        for (var i = 0; i < ex.sets; i++) {
+          var done = !!setArr[i];
+          ballsHtml +=
+            '<button type="button" class="set-btn ' + (done ? "done" : "") + '" data-action="toggle-active-set" data-ex="' + ex.id + '" data-set="' + i + '">' +
+            (i + 1) +
+            "</button>";
+        }
+        document.getElementById("activeSetsContainer").innerHTML = ballsHtml;
+
+        startCanvasAnimation("activeCanvas", "activePhaseBar", "activePhaseText", ex.type);
+      }
+
+      function closeActiveModal() {
+        stopCanvasAnimation();
+        document.getElementById("activeModal").classList.remove("open");
+        renderAll();
+      }
+
+      function toggleSet(sessNum, exId, setIdx) {
+        var sData = getSessionData(sessNum);
+        var list = getExercisesForSession(sessNum);
+        var ex = list.find(function (item) { return item.id === exId; });
+        if (!ex) return;
+
+        if (!Array.isArray(sData.sets[exId])) {
+          sData.sets[exId] = [false, false, false];
+        }
+        var newState = !sData.sets[exId][setIdx];
+        sData.sets[exId][setIdx] = newState;
+
+        if (newState) {
+          if (navigator.vibrate) navigator.vibrate(35);
+          startTimer(ex.type === "prancha" ? 40 : 60);
+        }
+
+        var allDone = list.every(function (item) {
+          var arr = sData.sets[item.id] || [];
+          return arr.length >= item.sets && arr.every(Boolean);
+        });
+
+        if (allDone && !sData.done) {
+          sData.done = true;
+          sData.completedDate = getTodayISO();
+          showToast("🎉 Sessão #" + sessNum + " concluída!");
+        }
+
+        saveState();
+      }
+
+      function toggleSessionDone(sessNum) {
+        var sData = getSessionData(sessNum);
+        var list = getExercisesForSession(sessNum);
+        sData.done = !sData.done;
+        if (sData.done) {
+          sData.completedDate = getTodayISO();
+          list.forEach(function (ex) {
+            sData.sets[ex.id] = [true, true, true];
+          });
+          showToast("✅ Sessão #" + sessNum + " marcada como concluída!");
+        } else {
+          sData.completedDate = null;
+          showToast("Sessão #" + sessNum + " reaberta.");
+        }
+        saveState();
+        renderAll();
+      }
+
+      function renderHeaderAndStats() {
+        var today = getTodayISO();
+        document.getElementById("todayLabel").textContent = formatBRFull(today);
+
+        var completedCount = 0;
+        var nextSess = 1;
+        var foundNext = false;
+
+        for (var i = 1; i <= 24; i++) {
+          if (state.sessions[i] && state.sessions[i].done) {
+            completedCount++;
+          } else if (!foundNext) {
+            nextSess = i;
+            foundNext = true;
+          }
+        }
+
+        var pct = Math.round((completedCount / 24) * 100);
+        document.getElementById("progressText").textContent = completedCount + " / 24 sessões (" + pct + "%)";
+        document.getElementById("progressFill").style.width = pct + "%";
+
+        if (completedCount >= 24) {
+          document.getElementById("nextSessionLabel").textContent = "Ciclo Concluído! 🏆";
+        } else {
+          var t = getSessionType(nextSess);
+          document.getElementById("nextSessionLabel").textContent = "Sessão #" + nextSess + " (Full Body " + t + ")";
+        }
+
+        var phaseEl = document.getElementById("phaseLabel");
+        if (state.selectedSession <= 8) {
+          phaseEl.textContent = "Fase 1: Adaptação Neuromuscular (Sessões 1–8)";
+        } else {
+          phaseEl.textContent = "Fase 2: Progressão Gradual de Carga (Sessões 9–24)";
+        }
+      }
+
+      function renderSessionScroller() {
+        var scroller = document.getElementById("sessionScroller");
+        var html = "";
+        for (var i = 1; i <= 24; i++) {
+          var sData = state.sessions[i];
+          var isDone = sData && sData.done;
+          var isSel = state.selectedSession === i;
+          var dtText = isDone && sData.completedDate ? formatBR(sData.completedDate) : formatBR(getPlannedDate(i));
+          html +=
+            '<button type="button" class="sess-pill ' +
+            (isSel ? "selected " : "") +
+            (isDone ? "completed" : "") +
+            '" data-action="select-session" data-sess="' + i + '">' +
+            '<span class="num">#' + i + " " + getSessionType(i) + "</span>" +
+            '<span class="dt">' + (isDone ? "✓ " : "") + dtText + "</span>" +
+            "</button>";
+        }
+        scroller.innerHTML = html;
+      }
+
+      function renderCurrentWorkout() {
+        var sessNum = state.selectedSession;
+        var type = getSessionType(sessNum);
+        var sData = getSessionData(sessNum);
+        var planned = getPlannedDate(sessNum);
+        var today = getTodayISO();
+
+        var badgeHtml = type === "A"
+          ? '<span class="badge badge-a">Full Body A</span>'
+          : '<span class="badge badge-b">Full Body B</span>';
+
+        if (sData.done) {
+          badgeHtml += ' <span class="badge badge-done">Concluída</span>';
+        } else if (planned === today) {
+          badgeHtml += ' <span class="badge badge-today">Hoje</span>';
+        }
+
+        document.getElementById("currentSessionTitle").innerHTML = "Sessão #" + sessNum + " " + badgeHtml;
+
+        var infoText = sData.done && sData.completedDate
+          ? "Realizada em " + formatBRFull(sData.completedDate)
+          : "Data prevista (dia sim, dia não): " + formatBRFull(planned);
+        document.getElementById("currentSessionDateInfo").textContent = infoText;
+
+        var btnDone = document.getElementById("btnCompleteSession");
+        btnDone.textContent = sData.done ? "↩️ Desmarcar Sessão" : "✅ Concluir Sessão";
+
+        var warmItems = document.querySelectorAll(".warm-item");
+        warmItems.forEach(function (el, idx) {
+          if (state.warmups[idx]) {
+            el.classList.add("checked");
+          } else {
+            el.classList.remove("checked");
+          }
+        });
+
+        var list = getExercisesForSession(sessNum);
+        var cardsHtml = list.map(function (ex) {
+          var setArr = sData.sets[ex.id] || [];
+          var exDone = setArr.length >= ex.sets && setArr.every(Boolean);
+          var savedLoad = sData.loads[ex.id] || "";
+          var savedReps = sData.reps[ex.id] || "";
+
+          var balls = "";
+          for (var s = 0; s < ex.sets; s++) {
+            var isSetDone = !!setArr[s];
+            balls +=
+              '<button type="button" class="set-btn ' + (isSetDone ? "done" : "") + '" data-action="toggle-set" data-ex="' + ex.id + '" data-set="' + s + '">' +
+              (s + 1) +
+              "</button>";
+          }
+
+          return (
+            '<article class="ex-card ' + (exDone ? "ex-complete" : "") + '">' +
+              '<div class="ex-head">' +
+                '<div>' +
+                  '<div class="ex-tag">' + ex.tag + "</div>" +
+                  '<h3 class="ex-title">' + ex.name + "</h3>" +
+                  '<div class="ex-meta">' + ex.sets + " séries • " + ex.reps + " • Sugestão: " + ex.defaultLoad + "</div>" +
+                "</div>" +
+                '<button type="button" class="btn btn-accent btn-sm" data-action="open-exec" data-ex="' + ex.id + '">' +
+                  "🎬 Execução" +
+                "</button>" +
+              "</div>" +
+              '<div class="ex-controls">' +
+                '<div class="input-group">' +
+                  "<label>Carga utilizada</label>" +
+                  '<input type="text" data-input="load" data-ex="' + ex.id + '" value="' + savedLoad.replace(/"/g, "&quot;") + '" placeholder="' + ex.defaultLoad + '" />' +
+                "</div>" +
+                '<div class="input-group">' +
+                  "<label>Repetições feitas</label>" +
+                  '<input type="text" data-input="reps" data-ex="' + ex.id + '" value="' + savedReps.replace(/"/g, "&quot;") + '" placeholder="Ex: 12, 11, 10" />' +
+                "</div>" +
+              "</div>" +
+              '<div class="sets-row">' +
+                '<span class="sets-label">Séries concluídas (inicia 60s):</span>' +
+                '<div class="sets-balls">' + balls + "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+
+        document.getElementById("exerciseList").innerHTML = cardsHtml;
+      }
+
+      function renderHistoryTab() {
+        document.getElementById("startDateInput").value = state.startDate;
+        var grid = document.getElementById("historyGrid");
+        var html = "";
+        for (var i = 1; i <= 24; i++) {
+          var sData = state.sessions[i];
+          var isDone = sData && sData.done;
+          var dt = isDone && sData.completedDate ? formatBRFull(sData.completedDate) : "Prev: " + formatBR(getPlannedDate(i));
+          html +=
+            '<div class="hist-item ' + (isDone ? "done" : "") + '" style="cursor:pointer;" data-action="jump-session" data-sess="' + i + '">' +
+              '<div style="font-weight:800;">Sessão #' + i + " • Treino " + getSessionType(i) + "</div>" +
+              '<div style="color:var(--text-muted);margin-top:3px;">' + (isDone ? "✅ " : "🗓️ ") + dt + "</div>" +
+            "</div>";
+        }
+        grid.innerHTML = html;
+      }
+
+      function renderAll() {
+        renderHeaderAndStats();
+        renderSessionScroller();
+        renderCurrentWorkout();
+        renderHistoryTab();
+      }
+
+      function switchTab(tabName) {
+        ["workout", "history", "guide"].forEach(function (t) {
+          var sec = document.getElementById("tab-" + t);
+          if (sec) {
+            if (t === tabName) sec.classList.remove("hidden");
+            else sec.classList.add("hidden");
+          }
+        });
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          if (btn.getAttribute("data-tab") === tabName) btn.classList.add("active");
+          else btn.classList.remove("active");
+        });
+      }
+
+      function downloadFile(filename, content, mime) {
+        try {
+          var blob = new Blob([content], { type: mime });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast("⬇️ Baixando " + filename + "...");
+        } catch (err) {
+          showToast("Abra o link no navegador Chrome para baixar arquivos.");
+        }
+      }
+
+      function downloadDataUrl(filename, dataUrl) {
+        if (!dataUrl) return;
+        try {
+          var a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("🖼️ Baixando " + filename + "...");
+        } catch (err) {
+          showToast("Abra no Chrome para baixar a imagem.");
+        }
+      }
+
+      function downloadPwaFiles() {
+        var manifestObj = {
+          name: "Full Body 6 Semanas • Calistenia & Halteres",
+          short_name: "FullBody 6S",
+          start_url: "./index.html",
+          display: "standalone",
+          background_color: "#0b1120",
+          theme_color: "#0b1120",
+          orientation: "portrait",
+          icons: [
+            {
+              src: ICON_192_PNG || "./logo-fullbody-6s.png",
+              sizes: "192x192",
+              type: "image/png",
+              purpose: "any maskable"
+            },
+            {
+              src: ICON_512_PNG || "./logo-fullbody-6s.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "any maskable"
+            }
+          ]
+        };
+
+        var swCode =
+          "const CACHE_NAME = 'fullbody-6s-v3';\n" +
+          "const ASSETS = ['./', './index.html', './manifest.json'];\n" +
+          "self.addEventListener('install', e => {\n" +
+          "  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));\n" +
+          "  self.skipWaiting();\n" +
+          "});\n" +
+          "self.addEventListener('activate', e => {\n" +
+          "  e.waitUntil(self.clients.claim());\n" +
+          "});\n" +
+          "self.addEventListener('fetch', e => {\n" +
+          "  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));\n" +
+          "});\n";
+
+        downloadFile("manifest.json", JSON.stringify(manifestObj, null, 2), "application/json");
+        setTimeout(function () {
+          downloadFile("sw.js", swCode, "application/javascript");
+        }, 500);
+      }
+
+      // 1. Register Event Listeners FIRST before anything else
+      document.addEventListener("click", function (e) {
+        var target = e.target.closest("[data-action]");
+        if (!target) return;
+        var action = target.getAttribute("data-action");
+
+        if (action === "install-app") {
+          triggerInstall();
+        } else if (action === "toggle-wake") {
+          toggleWakeLock();
+        } else if (action === "switch-tab") {
+          switchTab(target.getAttribute("data-tab"));
+        } else if (action === "select-session") {
+          state.selectedSession = Number(target.getAttribute("data-sess"));
+          saveState();
+          renderAll();
+        } else if (action === "jump-session") {
+          state.selectedSession = Number(target.getAttribute("data-sess"));
+          saveState();
+          renderAll();
+          switchTab("workout");
+        } else if (action === "toggle-session-done") {
+          toggleSessionDone(state.selectedSession);
+        } else if (action === "toggle-warmup") {
+          var wl = document.getElementById("warmupList");
+          var arr = document.getElementById("warmupArrow");
+          var open = wl.classList.toggle("open");
+          arr.textContent = open ? "▲ Fechar" : "▼ Abrir";
+        } else if (action === "toggle-warm-item") {
+          var idx = Number(target.getAttribute("data-idx"));
+          state.warmups[idx] = !state.warmups[idx];
+          saveState();
+          renderCurrentWorkout();
+        } else if (action === "start-timer") {
+          e.stopPropagation();
+          startTimer(Number(target.getAttribute("data-sec")));
+        } else if (action === "stop-timer") {
+          stopTimer();
+          showToast("Cronômetro zerado.");
+        } else if (action === "toggle-set") {
+          var exId = target.getAttribute("data-ex");
+          var setIdx = Number(target.getAttribute("data-set"));
+          toggleSet(state.selectedSession, exId, setIdx);
+          renderAll();
+        } else if (action === "open-exec") {
+          openExecModal(target.getAttribute("data-ex"));
+        } else if (action === "close-exec-modal") {
+          closeExecModal();
+        } else if (action === "save-custom-yt") {
+          if (currentExecEx) {
+            var val = document.getElementById("customYtInput").value.trim();
+            state.customYt[currentExecEx.id] = val;
+            saveState();
+            renderYtBox(currentExecEx, val);
+            showToast("Link do YouTube salvo!");
+          }
+        } else if (action === "open-active-mode") {
+          openActiveMode(0);
+        } else if (action === "close-active-modal") {
+          closeActiveModal();
+        } else if (action === "toggle-active-set") {
+          var aExId = target.getAttribute("data-ex");
+          var aSetIdx = Number(target.getAttribute("data-set"));
+          toggleSet(state.selectedSession, aExId, aSetIdx);
+          renderActiveMode();
+        } else if (action === "active-prev") {
+          activeExIndex -= 1;
+          renderActiveMode();
+        } else if (action === "active-next") {
+          activeExIndex += 1;
+          renderActiveMode();
+        } else if (action === "close-install-modal") {
+          document.getElementById("installModal").classList.remove("open");
+        } else if (action === "set-start-today") {
+          state.startDate = getTodayISO();
+          saveState();
+          renderAll();
+          showToast("Data inicial ajustada para hoje!");
+        } else if (action === "download-pwa-files") {
+          downloadPwaFiles();
+        } else if (action === "download-logo-png") {
+          downloadDataUrl("logo-fullbody-6s.png", ICON_512_PNG);
+        } else if (action === "export-backup") {
+          downloadFile("backup_treino_fullbody.json", JSON.stringify(state, null, 2), "application/json");
+        } else if (action === "reset-all") {
+          if (confirm("Tem certeza que deseja apagar todo o histórico de treinos e cargas?")) {
+            localStorage.removeItem(STORAGE_KEY);
+            state = loadState();
+            renderAll();
+            showToast("Histórico zerado.");
+          }
+        }
+      });
+
+      document.addEventListener("input", function (e) {
+        var el = e.target;
+        if (el.id === "startDateInput" && el.value) {
+          state.startDate = el.value;
+          saveState();
+          renderAll();
+          return;
+        }
+        var kind = el.getAttribute("data-input");
+        var exId = el.getAttribute("data-ex");
+        if (!kind || !exId) return;
+
+        var sData = getSessionData(state.selectedSession);
+        if (kind === "load") {
+          sData.loads[exId] = el.value;
+          for (var i = state.selectedSession + 2; i <= 24; i += 2) {
+            var fut = getSessionData(i);
+            if (!fut.loads[exId]) fut.loads[exId] = el.value;
+          }
+        } else if (kind === "reps") {
+          sData.reps[exId] = el.value;
+        }
+        saveState();
+      });
+
+      // 2. Apply Dynamic Icons safely
+      try {
+        var fav = document.getElementById("dynamicFavicon");
+        var apple = document.getElementById("dynamicAppleIcon");
+        var prev = document.getElementById("logoPreviewImg");
+        if (fav && ICON_192_PNG) fav.href = ICON_192_PNG;
+        if (apple && ICON_512_PNG) apple.href = ICON_512_PNG;
+        if (prev && ICON_512_PNG) prev.src = ICON_512_PNG;
+      } catch (e) {}
+
+      // 3. Register Service Worker safely
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+
+      // 4. Initial Render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
