@@ -1,2542 +1,843 @@
-html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0b1120">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Full Body 6 Semanas • Calistenia & Halteres</title>
-
-    <style>
-        /* =========================================================================
-           1. DESIGN SYSTEM & TOKENS (CSS PURO EMBUTIDO OFFLINE-FIRST)
-           ========================================================================= */
-        :root {
-            --bg-body: #0b1120;
-            --bg-card: #111827;
-            --bg-elevated: #1e293b;
-            --bg-input: #070b14;
-            --border-subtle: #1f2937;
-            --border-strong: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --text-dim: #64748b;
-            --emerald: #10b981;
-            --emerald-dark: #059669;
-            --emerald-bg: rgba(16, 185, 129, 0.14);
-            --emerald-border: rgba(16, 185, 129, 0.45);
-            --blue: #3b82f6;
-            --blue-bg: rgba(59, 130, 246, 0.14);
-            --blue-border: rgba(59, 130, 246, 0.45);
-            --amber: #f59e0b;
-            --amber-bg: rgba(245, 158, 11, 0.14);
-            --amber-border: rgba(245, 158, 11, 0.45);
-            --rose: #f43f5e;
-            --rose-bg: rgba(244, 63, 94, 0.14);
-            --rose-border: rgba(244, 63, 94, 0.45);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-full: 9999px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 108px;
-            overscroll-behavior-y: none;
-            line-height: 1.45;
-            overflow-x: hidden;
-        }
-
-        button, input, select {
-            font-family: inherit;
-        }
-
-        button {
-            cursor: pointer;
-            border: none;
-            background: none;
-            color: inherit;
-        }
-
-        button:active {
-            transform: scale(0.97);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        /* =========================================================================
-           2. CABEÇALHO FIXO & PROGRESSO DO CICLO DE 24 SESSÕES
-           ========================================================================= */
-        .app-header {
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            background: rgba(11, 17, 32, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 10px 14px 8px;
-        }
-
-        .header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            min-width: 0;
-        }
-
-        .brand-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: var(--radius-md);
-            background: var(--emerald-bg);
-            border: 1px solid var(--emerald-border);
-            color: var(--emerald);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .brand-title {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.2;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .brand-subtitle {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--emerald);
-            margin-top: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .brand-subtitle.phase-2 {
-            color: var(--blue);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .btn-wake {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 7px 10px;
-            border-radius: var(--radius-md);
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-            transition: all 0.2s;
-        }
-
-        .btn-wake.active {
-            background: var(--amber-bg);
-            border-color: var(--amber-border);
-            color: #fcd34d;
-        }
-
-        .btn-install-top {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 7px 10px;
-            border-radius: var(--radius-md);
-            background: var(--emerald-bg);
-            border: 1px solid var(--emerald-border);
-            font-size: 11px;
-            font-weight: 800;
-            color: #6ee7b7;
-            transition: all 0.2s;
-        }
-
-        .btn-install-top.ready {
-            background: linear-gradient(135deg, var(--emerald-dark), #047857);
-            border-color: var(--emerald);
-            color: #fff;
-            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
-        }
-
-        .btn-install-top.installed {
-            background: var(--bg-card);
-            border-color: var(--border-subtle);
-            color: var(--text-dim);
-        }
-
-        .progress-pill {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 10px;
-            border-radius: var(--radius-md);
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-        }
-
-        .progress-pill-val {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--emerald);
-            line-height: 1;
-        }
-
-        .header-progress-track {
-            width: 100%;
-            height: 4px;
-            background: var(--bg-input);
-            border-radius: var(--radius-full);
-            overflow: hidden;
-            margin-top: 8px;
-        }
-
-        .header-progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--emerald-dark), var(--emerald));
-            transition: width 0.35s ease;
-        }
-
-        /* =========================================================================
-           3. SELETOR DE SESSÕES (#1 A #24) & ABAS PRINCIPAIS
-           ========================================================================= */
-        .top-controls {
-            background: rgba(17, 24, 39, 0.88);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 10px 14px;
-        }
-
-        .session-bar-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-
-        .session-info-left {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .label-upper {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-        }
-
-        .session-current-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .btn-next-session {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 6px 10px;
-            border-radius: var(--radius-md);
-            background: var(--emerald-bg);
-            border: 1px solid var(--emerald-border);
-            color: #6ee7b7;
-            font-size: 11px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .session-scroller {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 8px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--border-strong) transparent;
-        }
-
-        .session-scroller::-webkit-scrollbar {
-            height: 4px;
-        }
-
-        .session-scroller::-webkit-scrollbar-thumb {
-            background: var(--border-strong);
-            border-radius: 4px;
-        }
-
-        .session-pill {
-            min-width: 52px;
-            padding: 6px 6px;
-            border-radius: var(--radius-md);
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: all 0.15s;
-        }
-
-        .session-pill.selected {
-            background: var(--emerald-dark);
-            border-color: var(--emerald);
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-        }
-
-        .session-pill.selected.type-B {
-            background: #2563eb;
-            border-color: var(--blue);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
-        }
-
-        .session-pill.completed:not(.selected) {
-            background: rgba(16, 185, 129, 0.08);
-            border-color: var(--emerald-border);
-            color: var(--emerald);
-        }
-
-        .session-pill-num {
-            font-size: 12px;
-            font-weight: 800;
-            line-height: 1.1;
-        }
-
-        .session-pill-type {
-            font-size: 9px;
-            font-weight: 800;
-            opacity: 0.9;
-            margin-top: 2px;
-        }
-
-        .session-pill-date {
-            font-size: 8.5px;
-            font-weight: 700;
-            opacity: 0.8;
-            margin-top: 1px;
-        }
-
-        /* Badges de Status de Data */
-        .date-status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: var(--radius-full);
-            white-space: nowrap;
-        }
-
-        .date-status-badge.today {
-            background: var(--emerald-bg);
-            border: 1px solid var(--emerald-border);
-            color: #6ee7b7;
-        }
-
-        .date-status-badge.late {
-            background: var(--rose-bg);
-            border: 1px solid var(--rose-border);
-            color: #fda4af;
-        }
-
-        .date-status-badge.future {
-            background: var(--blue-bg);
-            border: 1px solid var(--blue-border);
-            color: #93c5fd;
-        }
-
-        .date-status-badge.done {
-            background: rgba(16, 185, 129, 0.18);
-            border: 1px solid var(--emerald);
-            color: #a7f3d0;
-        }
-
-        .date-control-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 8px 10px;
-        }
-
-        .date-input-native {
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
-            border-radius: 6px;
-            padding: 4px 8px;
-            font-size: 11px;
-            font-weight: 800;
-            color-scheme: dark;
-        }
-
-        .btn-mini-date {
-            padding: 5px 8px;
-            border-radius: 6px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            font-size: 10px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .btn-mini-date.emerald {
-            background: var(--emerald-bg);
-            border-color: var(--emerald-border);
-            color: #6ee7b7;
-        }
-
-        /* Calendário Visual 24 Sessões & Linha do Tempo */
-        .calendar-24-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-top: 10px;
-        }
-
-        @media (min-width: 500px) {
-            .calendar-24-grid {
-                grid-template-columns: repeat(6, 1fr);
-            }
-        }
-
-        .cal-cell {
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 7px 5px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            transition: transform 0.15s;
-        }
-
-        .cal-cell.done {
-            background: rgba(16, 185, 129, 0.14);
-            border-color: var(--emerald-border);
-        }
-
-        .cal-cell.today {
-            border-color: var(--amber);
-            background: rgba(245, 158, 11, 0.12);
-        }
-
-        .cal-cell.late {
-            border-color: var(--rose-border);
-        }
-
-        .history-timeline-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: var(--radius-md);
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--emerald);
-        }
-
-        /* 2 Abas Principais: Treino da Sessão vs Diário & Guia */
-        .main-tabs-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 6px;
-            background: var(--bg-body);
-            padding: 4px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-        }
-
-        .main-tab-btn {
-            padding: 9px 8px;
-            border-radius: var(--radius-sm);
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            text-align: center;
-            transition: all 0.2s;
-        }
-
-        .main-tab-btn.active-A {
-            background: var(--emerald-bg);
-            border: 1px solid var(--emerald-border);
-            color: #6ee7b7;
-        }
-
-        .main-tab-btn.active-B {
-            background: var(--blue-bg);
-            border: 1px solid var(--blue-border);
-            color: #93c5fd;
-        }
-
-        .main-tab-btn.active-D {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
-        }
-
-        .main-tab-sub {
-            font-size: 10px;
-            font-weight: 700;
-            opacity: 0.85;
-        }
-
-        .main-content {
-            padding: 14px;
-            flex: 1;
-        }
-
-        .section-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        /* =========================================================================
-           4. BARRA DE AÇÕES DO TREINO (MODO ATIVO + STATUS SESSÃO + DESCANSO)
-           ========================================================================= */
-        .workout-toolbar {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .phase-banner {
-            font-size: 11px;
-            color: var(--text-muted);
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 8px 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-focus-mode {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: var(--radius-md);
-            background: linear-gradient(135deg, var(--emerald-dark), #047857);
-            border: 1px solid var(--emerald);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 800;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
-        }
-
-        .btn-focus-mode.type-B {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            border-color: var(--blue);
-            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
-        }
-
-        .toolbar-subrow {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .btn-session-complete {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 11px;
-            border-radius: var(--radius-md);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .btn-session-complete.done {
-            background: var(--emerald-bg);
-            border-color: var(--emerald-border);
-            color: #6ee7b7;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--text-dim);
-        }
-
-        .btn-session-complete.done .status-dot {
-            background: var(--emerald);
-        }
-
-        .rest-setting {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        .rest-select {
-            background: var(--bg-input);
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
-            border-radius: 6px;
-            padding: 5px 8px;
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        /* =========================================================================
-           5. BLOCO DE AQUECIMENTO INTERATIVO (4 MINUTOS)
-           ========================================================================= */
-        .warmup-accordion {
-            background: var(--bg-card);
-            border: 1px solid var(--amber-border);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-        }
-
-        .warmup-header {
-            width: 100%;
-            padding: 11px 14px;
-            background: var(--amber-bg);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            text-align: left;
-        }
-
-        .warmup-body {
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            border-top: 1px solid var(--amber-border);
-        }
-
-        .warmup-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 9px 10px;
-            border-radius: var(--radius-md);
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            font-size: 12px;
-        }
-
-        .warmup-item.done {
-            border-color: var(--emerald-border);
-            opacity: 0.78;
-        }
-
-        .warmup-check-btn {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            text-align: left;
-            flex: 1;
-        }
-
-        .w-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
-            border: 1.5px solid var(--amber);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--emerald);
-            flex-shrink: 0;
-        }
-
-        .warmup-item.done .w-box {
-            background: var(--emerald-dark);
-            border-color: var(--emerald);
-            color: #fff;
-        }
-
-        .btn-15s {
-            padding: 6px 10px;
-            border-radius: var(--radius-sm);
-            background: var(--amber-bg);
-            border: 1px solid var(--amber-border);
-            color: #fcd34d;
-            font-size: 11px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        /* =========================================================================
-           6. CARDS DE EXERCÍCIO (SÉRIES [1][2][3], CARGA, REPS & GUIA/VÍDEO)
-           ========================================================================= */
-        .exercises-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .ex-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 14px;
-            transition: border-color 0.2s;
-        }
-
-        .ex-card.completed {
-            border-color: var(--emerald-border);
-            background: rgba(17, 24, 39, 0.72);
-        }
-
-        .ex-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .ex-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-bottom: 5px;
-        }
-
-        .badge-tag {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-
-        .badge-tag.emerald {
-            background: var(--emerald-bg);
-            color: var(--emerald);
-        }
-
-        .badge-tag.blue {
-            background: var(--blue-bg);
-            color: var(--blue);
-        }
-
-        .badge-meta {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
-            background: var(--bg-elevated);
-            color: var(--text-main);
-        }
-
-        .badge-sug {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-        }
-
-        .ex-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .ex-card.completed .ex-title {
-            text-decoration: line-through;
-            color: var(--text-muted);
-        }
-
-        .btn-video-trigger {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 10px;
-            border-radius: var(--radius-md);
-            background: var(--amber-bg);
-            border: 1px solid var(--amber-border);
-            color: #fbbf24;
-            font-size: 11px;
-            font-weight: 800;
-            flex-shrink: 0;
-            white-space: nowrap;
-        }
-
-        .ex-tip {
-            font-size: 12px;
-            color: var(--text-muted);
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 8px 10px;
-            margin-bottom: 10px;
-        }
-
-        .sets-row-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 9px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .sets-row-box.all-done {
-            border-color: var(--emerald-border);
-            background: rgba(16, 185, 129, 0.06);
-        }
-
-        .sets-label-btn {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-align: left;
-        }
-
-        .sets-row-box.all-done .sets-label-btn {
-            color: var(--emerald);
-        }
-
-        .sets-pills {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .set-ball {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--bg-elevated);
-            border: 1.5px solid var(--border-strong);
-            color: var(--text-main);
-            font-size: 13px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.15s;
-        }
-
-        .set-ball.done {
-            background: var(--emerald-dark);
-            border-color: var(--emerald);
-            color: #fff;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
-        }
-
-        .ex-inputs-row {
-            display: grid;
-            grid-template-columns: 1fr 1.35fr;
-            gap: 8px;
-            padding-top: 9px;
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .field-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 6px 9px;
-        }
-
-        .field-box span {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .compact-input {
-            width: 100%;
-            min-width: 55px;
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            font-size: 12px;
-            font-weight: 800;
-            text-align: right;
-        }
-
-        .compact-input:focus {
-            outline: none;
-            color: var(--emerald);
-        }
-
-        /* =========================================================================
-           7. ABA DIÁRIO & GUIA
-           ========================================================================= */
-        .card-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 15px;
-        }
-
-        .panel-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .panel-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .panel-sub {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .diary-item {
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-
-        .diary-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .diary-load-input {
-            width: 82px;
-            padding: 5px 8px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
-            font-size: 12px;
-            font-weight: 800;
-            text-align: center;
-        }
-
-        .energy-btns {
-            display: flex;
-            gap: 6px;
-        }
-
-        .btn-energy {
-            width: 32px;
-            height: 32px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-muted);
-        }
-
-        .btn-energy.active {
-            background: var(--emerald-dark);
-            border-color: var(--emerald);
-            color: #fff;
-        }
-
-        .btn-energy.passed {
-            background: var(--emerald-bg);
-            border-color: var(--emerald-border);
-            color: var(--emerald);
-        }
-
-        .note-input {
-            width: 100%;
-            padding: 8px 10px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-            font-size: 12px;
-        }
-
-        .note-input:focus {
-            outline: none;
-            border-color: var(--emerald);
-        }
-
-        .criterion-btn {
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: var(--radius-md);
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            text-align: left;
-            font-size: 12px;
-            color: var(--text-main);
-        }
-
-        .criterion-btn.checked {
-            background: var(--emerald-bg);
-            border-color: var(--emerald-border);
-            color: #a7f3d0;
-        }
-
-        .backup-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .btn-backup {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 11px 8px;
-            border-radius: var(--radius-md);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-main);
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .btn-backup.danger {
-            background: var(--rose-bg);
-            border-color: var(--rose-border);
-            color: #fda4af;
-        }
-
-        .btn-gh-bundle {
-            margin-top: 10px;
-            width: 100%;
-            padding: 12px;
-            border-radius: var(--radius-md);
-            background: var(--blue-bg);
-            border: 1px solid var(--blue-border);
-            color: #93c5fd;
-            font-size: 12px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        /* =========================================================================
-           8. CRONÔMETRO FIXO NA BARRA INFERIOR (Z-INDEX 80 PARA FUNCIONAR NO MODO ATIVO)
-           ========================================================================= */
-        .timer-dock {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 80;
-            background: rgba(17, 24, 39, 0.98);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid var(--border-strong);
-            padding: 8px 12px;
-            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.7);
-        }
-
-        @keyframes pulseTimer {
-            0%, 100% { border-top-color: var(--emerald); box-shadow: 0 -4px 20px rgba(16, 185, 129, 0.35); }
-            50% { border-top-color: #6ee7b7; box-shadow: 0 -4px 30px rgba(16, 185, 129, 0.8); }
-        }
-
-        .timer-dock.finished {
-            animation: pulseTimer 1s infinite;
-        }
-
-        .timer-bar-layout {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .timer-display-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .timer-digits {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--emerald);
-            letter-spacing: -0.02em;
-        }
-
-        .timer-digits.warn {
-            color: var(--amber);
-        }
-
-        .timer-digits.idle {
-            color: var(--text-muted);
-        }
-
-        .timer-status-text {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--text-muted);
-            max-width: 92px;
-            line-height: 1.2;
-        }
-
-        .timer-buttons-group {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-
-        .btn-tpreset {
-            padding: 8px 9px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .btn-tpreset.amber {
-            background: var(--amber-bg);
-            border-color: var(--amber-border);
-            color: #fcd34d;
-        }
-
-        .btn-tpreset.emerald {
-            background: var(--emerald-bg);
-            border-color: var(--emerald-border);
-            color: #6ee7b7;
-        }
-
-        .btn-tpreset.blue {
-            background: var(--blue-bg);
-            border-color: var(--blue-border);
-            color: #93c5fd;
-        }
-
-        .btn-tctrl {
-            padding: 8px 10px;
-            border-radius: var(--radius-sm);
-            background: var(--amber-bg);
-            border: 1px solid var(--amber-border);
-            font-size: 11px;
-            font-weight: 800;
-            color: #fcd34d;
-        }
-
-        .btn-tctrl.stop {
-            background: var(--rose-bg);
-            border-color: var(--rose-border);
-            color: #fda4af;
-        }
-
-        /* =========================================================================
-           9. MODO TREINO ATIVO (FORA DO CONTAINER PRINCIPAL, Z-INDEX 60)
-           ========================================================================= */
-        .focus-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            background: var(--bg-body);
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 96px;
-            overflow-y: auto;
-        }
-
-        .focus-header {
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 11px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .focus-nav-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 4px;
-        }
-
-        .btn-fnav {
-            padding: 13px;
-            border-radius: var(--radius-md);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-fnav.next {
-            background: var(--emerald-dark);
-            border-color: var(--emerald);
-            color: #fff;
-        }
-
-        .btn-fnav:disabled {
-            opacity: 0.35;
-            pointer-events: none;
-        }
-
-        /* =========================================================================
-           10. MODAL DE EXECUÇÃO (CANVAS 60 FPS + YOUTUBE, Z-INDEX 90)
-           ========================================================================= */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            background: rgba(3, 6, 12, 0.9);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-        }
-
-        @media (min-width: 600px) {
-            .modal-backdrop {
-                align-items: center;
-                padding: 16px;
-            }
-        }
-
-        .modal-sheet {
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            border-radius: 20px 20px 0 0;
-            width: 100%;
-            max-width: 600px;
-            max-height: 92vh;
-            overflow-y: auto;
-            padding: 16px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        @media (min-width: 600px) {
-            .modal-sheet {
-                border-radius: 20px;
-            }
-        }
-
-        .modal-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 10px;
-        }
-
-        .btn-close-modal {
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius-full);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-main);
-            flex-shrink: 0;
-        }
-
-        .media-switcher {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: var(--bg-input);
-            padding: 4px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-        }
-
-        .media-tab {
-            padding: 8px 10px;
-            border-radius: var(--radius-sm);
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .media-tab.active {
-            background: var(--bg-elevated);
-            color: var(--text-main);
-            border: 1px solid var(--border-strong);
-        }
-
-        .canvas-stage {
-            background: radial-gradient(circle at center, #162238 0%, #070b14 100%);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-lg);
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .bio-canvas {
-            width: 100%;
-            max-width: 440px;
-            height: 205px;
-            display: block;
-            border-radius: var(--radius-md);
-        }
-
-        .canvas-caption {
-            margin-top: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--emerald);
-            background: rgba(16, 185, 129, 0.12);
-            padding: 4px 10px;
-            border-radius: var(--radius-full);
-            text-align: center;
-        }
-
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            background: #05080f;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            border: 1px solid var(--border-strong);
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .yt-placeholder-box {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 16px;
-            text-align: center;
-            background: linear-gradient(180deg, #111827 0%, #070b14 100%);
-        }
-
-        .custom-yt-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .custom-yt-row {
-            display: flex;
-            gap: 6px;
-        }
-
-        .custom-yt-input {
-            flex: 1;
-            min-width: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-sm);
-            padding: 8px 10px;
-            color: var(--text-main);
-            font-size: 12px;
-        }
-
-        .btn-save-yt {
-            padding: 8px 12px;
-            border-radius: var(--radius-sm);
-            background: var(--emerald-dark);
-            color: #fff;
-            font-size: 12px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .video-actions-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .btn-external {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px;
-            border-radius: var(--radius-md);
-            font-size: 12px;
-            font-weight: 800;
-            text-decoration: none;
-            text-align: center;
-        }
-
-        .btn-yt {
-            background: rgba(239, 68, 68, 0.16);
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            color: #fca5a5;
-        }
-
-        .btn-mw {
-            background: var(--blue-bg);
-            border: 1px solid var(--blue-border);
-            color: #93c5fd;
-        }
-
-        .steps-card {
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-
-        .step-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 9px;
-            font-size: 12px;
-        }
-
-        .step-num {
-            width: 21px;
-            height: 21px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 800;
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
-
-        .step-num.s1 { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
-        .step-num.s2 { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
-        .step-num.s3 { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
-
-        .toast {
-            position: fixed;
-            top: 66px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 100;
-            background: var(--bg-elevated);
-            border: 1px solid var(--emerald-border);
-            color: var(--text-main);
-            font-size: 12px;
-            font-weight: 800;
-            padding: 8px 16px;
-            border-radius: var(--radius-full);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s;
-            white-space: nowrap;
-        }
-
-        .toast.show { opacity: 1; }
-
-        .confirm-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-lg);
-            max-width: 360px;
-            width: 92%;
-            padding: 20px;
-            margin: auto;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FullBody 6S" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" id="dynamicFavicon" type="image/png" />
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" />
+  <title>Full Body 6 Semanas • Calistenia & Halteres</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 105px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Header & Brand Logo */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #064e3b 0%, #0f172a 100%);
+      border: 1.5px solid #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-tag {
+      font-size: 0.65rem;
+      background: var(--primary);
+      color: #042f2e;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #042f2e;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+    }
+
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--warn);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .wake-active {
+      background: var(--warn-soft) !important;
+      border-color: var(--warn) !important;
+      color: var(--warn) !important;
+    }
+
+    /* Date & Progress Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .progress-wrap {
+      margin-top: 10px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Session Selector Strip */
+    .session-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .session-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-title-group h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-a { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(16,185,129,0.35); }
+    .badge-b { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
+    .badge-today { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245,158,11,0.4); }
+    .badge-done { background: var(--primary); color: #042f2e; }
+
+    .session-scroller {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .sess-pill {
+      min-width: 58px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sess-pill.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+      background: #132a2e;
+    }
+
+    .sess-pill.completed {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .sess-pill .num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .sess-pill .dt {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Warmup Box */
+    .warmup-card {
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .warmup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 8px;
+    }
+
+    .warmup-top h3 {
+      font-size: 0.88rem;
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .warmup-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .warmup-list.open {
+      display: flex;
+    }
+
+    .warm-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .warm-item.checked {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    /* Exercise Cards */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .ex-card.ex-complete {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--surface) 100%);
+    }
+
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ex-tag {
+      font-size: 0.68rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ex-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .ex-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .ex-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .input-group {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .input-group input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .sets-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      flex-wrap: wrap;
+    }
+
+    .sets-balls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sets-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .set-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .set-btn.done {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #042f2e;
+    }
+
+    /* History & Guide View */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-box h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .logo-preview-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .logo-preview-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .date-config-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .date-input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hist-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+
+    .hist-item.done {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Bottom Timer Bar */
+    .timer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 40;
+    }
+
+    .timer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-display {
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      min-width: 72px;
+    }
+
+    .timer-display.running {
+      color: var(--warn);
+    }
+
+    .timer-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .canvas-wrap {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .phase-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .phase-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+    }
+
+    .phase-text {
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .checklist-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    .step-box {
+      background: var(--surface-2);
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .yt-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .yt-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 10px;
+      background: #000;
+      margin-bottom: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #errorBanner {
+      background: #7f1d1d;
+      color: #fecaca;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ==================== 1. CABEÇALHO FIXO ==================== -->
-    <header class="app-header">
-        <div class="container">
-            <div class="header-row">
-                <div class="brand">
-                    <div class="brand-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6.5 4v16"/><path d="M17.5 4v16"/>
-                        </svg>
-                    </div>
-                    <div style="min-width:0;">
-                        <div class="brand-title">Full Body 6 Semanas • Calistenia & Halteres</div>
-                        <div id="phase-badge" class="brand-subtitle">Hoje • Fase 1: Adaptação</div>
-                    </div>
-                </div>
+  <div class="container" id="appRoot">
+    <div id="errorBanner"></div>
 
-                <div class="header-actions">
-                    <button id="btn-install-header" type="button" onclick="triggerInstallApp()" class="btn-install-top" title="Instalar aplicativo no celular">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span id="install-header-label">Instalar</span>
-                    </button>
-
-                    <button id="btn-wake" type="button" onclick="toggleWakeLock()" class="btn-wake" title="Manter tela acesa durante o treino">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
-                        <span>Tela Acesa</span>
-                    </button>
-
-                    <button type="button" onclick="switchTab('diario')" class="progress-pill" title="Progresso das 24 sessões">
-                        <span id="header-progress-text" class="progress-pill-val">0%</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="header-progress-track">
-                <div id="header-progress-bar" class="header-progress-fill"></div>
-            </div>
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand-wrap">
+          <div class="app-logo-badge" title="Logo FullBody 6S">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+              <!-- Barra fixa superior -->
+              <rect x="8" y="10" width="48" height="4.5" rx="2.25" fill="#38bdf8"/>
+              <rect x="13" y="10" width="3.5" height="12" rx="1.5" fill="#38bdf8"/>
+              <rect x="47.5" y="10" width="3.5" height="12" rx="1.5" fill="#38bdf8"/>
+              <!-- Raio de energia central -->
+              <path d="M35 17L24 34H32L29 47L40 30H32L35 17Z" fill="#10b981"/>
+              <!-- Haltere inferior -->
+              <rect x="14" y="51" width="36" height="4" rx="2" fill="#f8fafc"/>
+              <rect x="10" y="46" width="5" height="14" rx="2" fill="#10b981"/>
+              <rect x="49" y="46" width="5" height="14" rx="2" fill="#10b981"/>
+            </svg>
+          </div>
+          <div class="brand">
+            <h1>Full Body <span class="brand-tag">6 SEMANAS</span></h1>
+            <p>Calistenia + Halteres • Dia Sim, Dia Não (24 Sessões)</p>
+          </div>
         </div>
+        <div class="top-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnInstallHeader" data-action="install-app">
+            📲 Instalar App
+          </button>
+          <button type="button" class="btn btn-sm" id="btnWakeLock" data-action="toggle-wake">
+            ☀️ Tela Acesa: OFF
+          </button>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <div class="stat-box">
+          <div class="stat-label">Data de Hoje</div>
+          <div class="stat-val" id="todayLabel">--/--/----</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Próximo Treino</div>
+          <div class="stat-val" id="nextSessionLabel">Sessão #1</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span id="phaseLabel">Fase 1: Adaptação Neuromuscular (Sessões 1–8)</span>
+          <span id="progressText">0 / 24 sessões (0%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
     </header>
 
-    <!-- ==================== 2. SELETOR DE SESSÕES (#1 A #24) & ABAS ==================== -->
-    <div class="top-controls">
-        <div class="container">
-            <div class="session-bar-top">
-                <div class="session-info-left">
-                    <span id="today-date-banner" class="label-upper">Hoje: --/--/---- • Dia Sim, Dia Não</span>
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px;">
-                        <span id="session-header-title" class="session-current-title">Sessão #1 • Full Body A</span>
-                        <span id="session-date-badge" class="date-status-badge today">Hoje</span>
-                    </div>
-                </div>
-                <button type="button" onclick="goToNextSession()" class="btn-next-session">
-                    <span>Próxima</span>
-                    <span>→</span>
-                </button>
-            </div>
-
-            <div id="session-scroller" class="session-scroller"></div>
-
-            <div class="main-tabs-grid">
-                <button id="tab-btn-workout" type="button" onclick="switchTab('workout')" class="main-tab-btn active-A">
-                    <span id="tab-workout-title">Full Body A</span>
-                    <span id="tab-workout-sub" class="main-tab-sub">0/6 exercícios concluídos</span>
-                </button>
-                <button id="tab-btn-diario" type="button" onclick="switchTab('diario')" class="main-tab-btn">
-                    <span>Histórico & Guia</span>
-                    <span id="tab-diario-sub" class="main-tab-sub">0/24 sessões • Datas</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 3. CONTEÚDO PRINCIPAL ==================== -->
-    <main class="container main-content">
-
-        <!-- VISÃO DO TREINO DA SESSÃO (FULL BODY A OU FULL BODY B) -->
-        <section id="view-workout" class="section-stack">
-            <div class="workout-toolbar">
-                <!-- Controle de Data da Sessão e Data de Início do Ciclo -->
-                <div class="date-control-bar">
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                        <span id="session-date-label" style="font-size:11px; font-weight:800; color:var(--text-muted);">Data prevista:</span>
-                        <input id="session-date-input" type="date" class="date-input-native" onchange="handleSessionDateChange(this.value)" title="Alterar data desta sessão ou início do ciclo">
-                        <button id="btn-set-today" type="button" onclick="setSessionDateToday()" class="btn-mini-date emerald">Usar Hoje</button>
-                    </div>
-                    <div style="font-size:10px; color:var(--text-dim); font-weight:700;" id="cycle-start-info">Início do ciclo: --/--</div>
-                </div>
-
-                <div id="phase-instruction" class="phase-banner">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.3" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span><strong>Fase 1 (Adaptação):</strong> Pare 2 repetições antes da falha. Foque na técnica limpa e energia.</span>
-                </div>
-
-                <button id="btn-start-focus" type="button" onclick="openFocusMode(0)" class="btn-focus-mode">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span>Iniciar Modo Treino Ativo (1 Exercício por Vez)</span>
-                </button>
-
-                <div class="toolbar-subrow">
-                    <button id="btn-complete-session" type="button" onclick="toggleFullSession()" class="btn-session-complete">
-                        <span class="status-dot"></span>
-                        <span id="label-complete-session">Concluir Sessão #1 Hoje (0/6)</span>
-                    </button>
-
-                    <div class="rest-setting">
-                        <span>Descanso auto:</span>
-                        <select id="auto-rest-select" class="rest-select" onchange="updateAutoRest(this.value)">
-                            <option value="60">60s</option>
-                            <option value="90">90s</option>
-                            <option value="0">Manual</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bloco de Aquecimento Interativo (4 Minutos) -->
-            <div class="warmup-accordion">
-                <button type="button" onclick="toggleWarmupAccordion()" class="warmup-header">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                        <div>
-                            <div style="font-size:12px; font-weight:800; color:#fcd34d;">Aquecimento Interativo (4 Minutos)</div>
-                            <div id="warmup-counter-text" style="font-size:11px; color:var(--text-muted);">0/4 concluídos • Toque para abrir</div>
-                        </div>
-                    </div>
-                    <span id="warmup-chevron" style="font-size:12px; font-weight:800; color:#fcd34d;">▼</span>
-                </button>
-                <div id="warmup-body" class="warmup-body hidden"></div>
-            </div>
-
-            <!-- Lista de 6 Exercícios -->
-            <div id="exercises-list" class="exercises-list"></div>
-        </section>
-
-        <!-- VISÃO DIÁRIO & GUIA -->
-        <section id="view-diario" class="section-stack hidden">
-            <!-- Card de Instalação do App -->
-            <div class="card-panel" style="border-color: var(--emerald-border); background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), var(--bg-card));">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                    <div style="flex:1; min-width:200px;">
-                        <div class="panel-title" style="color:#6ee7b7;">Instalar App na Tela Inicial</div>
-                        <div class="panel-sub" id="install-card-desc">Use em tela cheia como aplicativo nativo no Android ou iPhone com acesso offline.</div>
-                    </div>
-                    <button id="btn-install-card" type="button" onclick="triggerInstallApp()" style="padding:10px 14px; border-radius:var(--radius-md); background:var(--emerald-dark); border:1px solid var(--emerald); color:#fff; font-size:12px; font-weight:800; white-space:nowrap;">
-                        Instalar Aplicativo
-                    </button>
-                </div>
-            </div>
-
-            <!-- Progresso Geral & Controle de Data de Início -->
-            <div class="card-panel">
-                <div style="display:flex; align-items:center; justify-content:space-between;">
-                    <div>
-                        <div class="panel-title">Progresso Geral do Ciclo (24 Sessões)</div>
-                        <div id="total-sessions-count" class="panel-sub">0 de 24 sessões concluídas</div>
-                    </div>
-                    <span id="cycle-percentage" style="font-size:24px; font-weight:800; color:var(--emerald);">0%</span>
-                </div>
-                <div class="header-progress-track" style="height:10px; margin-top:10px;">
-                    <div id="cycle-progress-bar" class="header-progress-fill"></div>
-                </div>
-
-                <div class="date-control-bar" style="margin-top:12px;">
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                        <span style="font-size:11px; font-weight:800; color:var(--text-muted);">Data de Início do Ciclo:</span>
-                        <input id="cycle-start-input" type="date" class="date-input-native" onchange="setCycleStartDate(this.value)">
-                        <button type="button" onclick="setCycleStartDate(getTodayISO())" class="btn-mini-date emerald">Iniciar Hoje</button>
-                    </div>
-                    <span id="cycle-end-estimate" style="font-size:11px; font-weight:700; color:var(--text-muted);">Previsão de término: --/--/----</span>
-                </div>
-
-                <!-- Grade Visual das 24 Sessões e Datas -->
-                <div id="calendar-24-grid" class="calendar-24-grid"></div>
-            </div>
-
-            <!-- Histórico Cronológico dos Dias Treinados -->
-            <div class="card-panel">
-                <div class="panel-header">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <div>
-                        <div class="panel-title">Histórico Real de Treinos Concluídos</div>
-                        <div id="history-streak-sub" class="panel-sub">Datas registradas automaticamente ao concluir cada sessão</div>
-                    </div>
-                </div>
-                <div id="history-timeline-list" class="section-stack"></div>
-            </div>
-
-            <div class="card-panel">
-                <div class="panel-header">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                    <div>
-                        <div class="panel-title">Diário Semanal de Carga & Disposição</div>
-                        <div class="panel-sub">Registre a carga no Supino, disposição (1 a 5) e observações das 6 semanas</div>
-                    </div>
-                </div>
-                <div id="diary-list" class="section-stack"></div>
-            </div>
-
-            <div class="card-panel">
-                <div class="panel-header">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-                    <div>
-                        <div class="panel-title">Sinais para Evoluir de Nível</div>
-                        <div class="panel-sub">Marque conforme atingir estes marcos de força e consciência corporal</div>
-                    </div>
-                </div>
-                <div id="criteria-list" class="section-stack"></div>
-            </div>
-
-            <div class="card-panel">
-                <div class="panel-title">Backup & Publicação PWA (GitHub Pages)</div>
-                <div class="panel-sub">Salve seus dados em JSON ou baixe os arquivos reais para hospedar no GitHub Pages e instalar no celular.</div>
-                
-                <div class="backup-grid">
-                    <button type="button" onclick="exportData()" class="btn-backup">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Exportar Backup</span>
-                    </button>
-                    <label class="btn-backup">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                        <span>Importar Backup</span>
-                        <input type="file" accept=".json" class="hidden" onchange="importData(event)">
-                    </label>
-                    <button type="button" onclick="openResetModal()" class="btn-backup danger">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-                        <span>Zerar Ciclo</span>
-                    </button>
-                </div>
-
-                <button type="button" onclick="downloadGitHubPagesBundle()" class="btn-gh-bundle">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                    <span>Baixar Pacote GitHub Pages (index.html + manifest.json + sw.js)</span>
-                </button>
-            </div>
-        </section>
-    </main>
-
-    <!-- ==================== 4. MODO TREINO ATIVO (MODAL FIXO FORA DO CONTAINER) ==================== -->
-    <div id="focus-overlay" class="focus-overlay hidden">
-        <div class="focus-header">
-            <div>
-                <div id="focus-header-sub" style="font-size:11px; font-weight:800; color:var(--emerald); text-transform:uppercase;">Sessão #1 • Full Body A</div>
-                <div id="focus-header-step" style="font-size:14px; font-weight:800;">Exercício 1 de 6</div>
-            </div>
-            <button type="button" onclick="closeFocusMode()" style="padding:8px 12px; border-radius:var(--radius-md); background:var(--bg-elevated); border:1px solid var(--border-strong); font-size:12px; font-weight:800;">
-                Sair do Treino Ativo
-            </button>
-        </div>
-
-        <div class="container" style="padding:14px; display:flex; flex-direction:column; gap:12px;">
-            <div class="card-panel" style="display:flex; flex-direction:column; gap:12px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <span id="focus-tag" class="badge-tag emerald" style="display:inline-block; margin-bottom:4px;">Banco Reto</span>
-                        <h2 id="focus-title" style="font-size:17px; font-weight:800;">1. Supino Reto com Halteres</h2>
-                        <div id="focus-meta" style="font-size:12px; color:var(--text-muted); margin-top:2px;">3 x 10–12 • Sug: 4–6 kg/lado</div>
-                    </div>
-                    <button type="button" id="focus-btn-video" class="btn-video-trigger">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        <span>Vídeo</span>
-                    </button>
-                </div>
-
-                <!-- Canvas Biomecânico Animado 60 FPS -->
-                <div class="canvas-stage">
-                    <canvas id="focus-bio-canvas" class="bio-canvas"></canvas>
-                    <div id="focus-canvas-caption" class="canvas-caption"></div>
-                </div>
-
-                <!-- Bolinhas de Séries -->
-                <div class="sets-row-box" style="margin-bottom:0; padding:12px;">
-                    <div>
-                        <div style="font-size:12px; font-weight:800;">Séries Concluídas</div>
-                        <div style="font-size:11px; color:var(--text-dim);">Toque para marcar e iniciar descanso</div>
-                    </div>
-                    <div id="focus-sets-pills" class="sets-pills"></div>
-                </div>
-
-                <!-- Carga e Repetições -->
-                <div class="ex-inputs-row" style="border-top:none; padding-top:0;">
-                    <div class="field-box" style="padding:8px 10px;">
-                        <span>Carga (kg):</span>
-                        <input id="focus-load-input" type="text" class="compact-input" style="font-size:13px;">
-                    </div>
-                    <div class="field-box" style="padding:8px 10px;">
-                        <span>Reps:</span>
-                        <input id="focus-reps-input" type="text" class="compact-input" style="font-size:13px;" placeholder="12,11,10">
-                    </div>
-                </div>
-
-                <!-- Checklist de 3 Passos no Modo Ativo -->
-                <div class="steps-card" style="padding:10px;">
-                    <div class="step-row">
-                        <span class="step-num s1">1</span>
-                        <span id="focus-step1" style="color:var(--text-muted);"></span>
-                    </div>
-                    <div class="step-row">
-                        <span class="step-num s2">2</span>
-                        <span id="focus-step2" style="color:var(--text-muted);"></span>
-                    </div>
-                    <div class="step-row">
-                        <span class="step-num s3">!</span>
-                        <span id="focus-step3" style="color:var(--text-muted);"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="focus-nav-bar">
-                <button id="btn-focus-prev" type="button" onclick="stepFocusExercise(-1)" class="btn-fnav">← Anterior</button>
-                <button id="btn-focus-next" type="button" onclick="stepFocusExercise(1)" class="btn-fnav next">Próximo →</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 5. CRONÔMETRO FIXO NA BARRA INFERIOR ==================== -->
-    <div id="timer-bar" class="timer-dock">
-        <div class="container timer-bar-layout">
-            <div class="timer-display-box">
-                <div id="timer-display" class="timer-digits idle">00:00</div>
-                <div id="timer-label" class="timer-status-text">Pronto para descansar</div>
-            </div>
-
-            <div id="timer-presets" class="timer-buttons-group">
-                <button type="button" onclick="startTimer(30, 'Descanso 30s')" class="btn-tpreset">30s</button>
-                <button type="button" onclick="startTimer(40, 'Prancha 40s')" class="btn-tpreset amber">40s (Prancha)</button>
-                <button type="button" onclick="startTimer(60, 'Descanso 60s')" class="btn-tpreset emerald">60s</button>
-                <button type="button" onclick="startTimer(90, 'Descanso 90s')" class="btn-tpreset blue">90s</button>
-            </div>
-
-            <div id="timer-controls" class="timer-buttons-group hidden">
-                <button id="btn-timer-pause" type="button" onclick="togglePauseTimer()" class="btn-tctrl">Pausar</button>
-                <button type="button" onclick="stopTimer()" class="btn-tctrl stop">Zerar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 6. MODAL DE EXECUÇÃO (CANVAS 60 FPS + YOUTUBE) ==================== -->
-    <div id="video-modal" class="modal-backdrop hidden" onclick="handleModalBackdropClick(event)">
-        <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="vm-title">
-            <div class="modal-top">
-                <div>
-                    <div id="vm-tag" class="badge-tag emerald" style="display:inline-block; margin-bottom:4px;">Banco Reto</div>
-                    <h2 id="vm-title" style="font-size:16px; font-weight:800; color:var(--text-main);">1. Supino Reto com Halteres</h2>
-                    <div id="vm-meta" style="font-size:12px; color:var(--text-muted); margin-top:2px;">3 x 10–12 • Sugerido: 4–6 kg/lado</div>
-                </div>
-                <button type="button" onclick="closeVideoModal()" class="btn-close-modal" aria-label="Fechar">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-
-            <div class="media-switcher">
-                <button id="tab-media-svg" type="button" onclick="switchModalMedia('svg')" class="media-tab active">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span>Guia Animado (Offline)</span>
-                </button>
-                <button id="tab-media-yt" type="button" onclick="switchModalMedia('yt')" class="media-tab">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.3"><rect x="2" y="4" width="20" height="16" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-                    <span>Vídeo YouTube (Online)</span>
-                </button>
-            </div>
-
-            <!-- Aba 1: Canvas 60 FPS Biomecânico -->
-            <div id="panel-media-svg" class="canvas-stage">
-                <canvas id="modal-bio-canvas" class="bio-canvas"></canvas>
-                <div id="vm-canvas-caption" class="canvas-caption"></div>
-            </div>
-
-            <!-- Aba 2: Vídeo YouTube Personalizável + Player Embed -->
-            <div id="panel-media-yt" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
-                <div class="video-wrapper">
-                    <div id="vm-yt-placeholder" class="yt-placeholder-box">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-                        <div style="font-size:12px; font-weight:800; color:var(--text-main);">Cole um link do YouTube abaixo para reproduzir aqui</div>
-                        <div style="font-size:11px; color:var(--text-muted);">Ou toque em "Abrir busca no YouTube" para ver execuções gratuitas</div>
-                    </div>
-                    <iframe id="vm-yt-iframe" class="hidden" src="" title="Demonstração em vídeo" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-
-                <div class="custom-yt-box">
-                    <label for="vm-custom-yt-input" style="font-size:11px; font-weight:800; color:var(--text-muted);">
-                        Cole o link do YouTube (watch?v=, youtu.be/ ou shorts/) para salvar neste exercício:
-                    </label>
-                    <div class="custom-yt-row">
-                        <input id="vm-custom-yt-input" type="url" class="custom-yt-input" placeholder="https://www.youtube.com/watch?v=...">
-                        <button type="button" onclick="saveCustomYoutubeUrl()" class="btn-save-yt">Salvar</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="video-actions-grid">
-                <a id="vm-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-external btn-yt">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span>Abrir busca no YouTube</span>
-                </a>
-                <a id="vm-mw-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-external btn-mw">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span>Guia MuscleWiki</span>
-                </a>
-            </div>
-
-            <div class="steps-card">
-                <div style="font-size:12px; font-weight:800; color:var(--text-main);">Checklist Rápido de Execução Correta</div>
-                <div class="step-row">
-                    <span class="step-num s1">1</span>
-                    <div><strong style="color:var(--emerald);">Posição Inicial:</strong><span id="vm-step1" style="color:var(--text-muted);"></span></div>
-                </div>
-                <div class="step-row">
-                    <span class="step-num s2">2</span>
-                    <div><strong style="color:var(--blue);">Movimento & Respiração:</strong><span id="vm-step2" style="color:var(--text-muted);"></span></div>
-                </div>
-                <div class="step-row">
-                    <span class="step-num s3">!</span>
-                    <div><strong style="color:#fda4af;">Erro Comum a Evitar:</strong><span id="vm-step3" style="color:var(--text-muted);"></span></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL DE CONFIRMAÇÃO DE RESET ==================== -->
-    <div id="reset-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeResetModal()">
-        <div class="confirm-box">
-            <h3 style="font-size:16px; font-weight:800; color:#fda4af; margin-bottom:8px;">Zerar Todo o Ciclo?</h3>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
-                Isso apagará todas as séries, cargas, repetições e histórico de datas das 24 sessões, reiniciando a data de início para hoje.
-            </p>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <button type="button" onclick="closeResetModal()" style="padding:10px; border-radius:var(--radius-md); background:var(--bg-elevated); font-size:12px; font-weight:800;">Cancelar</button>
-                <button type="button" onclick="confirmResetCycle()" style="padding:10px; border-radius:var(--radius-md); background:#e11d48; color:#fff; font-size:12px; font-weight:800;">Sim, Zerar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL DE INSTALAÇÃO DO APP (ANDROID / IOS / DESKTOP) ==================== -->
-    <div id="install-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInstallModal()">
-        <div class="modal-sheet" style="max-width:460px;">
-            <div class="modal-top">
-                <div>
-                    <span class="badge-tag emerald" style="display:inline-block; margin-bottom:4px;">Aplicativo PWA</span>
-                    <h3 style="font-size:16px; font-weight:800;">Instalar na Tela Inicial</h3>
-                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Acesso rápido em tela cheia sem barra de navegador</div>
-                </div>
-                <button type="button" onclick="closeInstallModal()" class="btn-close-modal" aria-label="Fechar">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-
-            <div id="install-native-action-box" class="hidden" style="background:var(--emerald-bg); border:1px solid var(--emerald-border); border-radius:var(--radius-md); padding:12px; text-align:center;">
-                <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:8px;">Instalação direta disponível neste dispositivo!</div>
-                <button type="button" onclick="executeNativeInstallPrompt()" style="width:100%; padding:11px; border-radius:var(--radius-md); background:var(--emerald-dark); color:#fff; font-size:13px; font-weight:800;">
-                    Confirmar Instalação Agora
-                </button>
-            </div>
-
-            <div id="install-file-warning" class="hidden" style="background:var(--amber-bg); border:1px solid var(--amber-border); border-radius:var(--radius-md); padding:10px; font-size:11px; color:#fcd34d;">
-                <strong>Nota:</strong> Você está abrindo o arquivo localmente ou em prévia. Para instalar como app nativo offline no Android/iPhone, hospede os 3 arquivos no <strong>GitHub Pages</strong> (botão na aba Histórico & Guia) e abra o link HTTPS.
-            </div>
-
-            <div class="steps-card">
-                <div style="font-size:12px; font-weight:800; color:var(--emerald);">No Android (Google Chrome):</div>
-                <div class="step-row">
-                    <span class="step-num s1">1</span>
-                    <span style="color:var(--text-muted);">Toque no menu de <strong>3 pontinhos (⋮)</strong> no canto superior direito do Chrome.</span>
-                </div>
-                <div class="step-row">
-                    <span class="step-num s1">2</span>
-                    <span style="color:var(--text-muted);">Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong> e confirme.</span>
-                </div>
-            </div>
-
-            <div class="steps-card">
-                <div style="font-size:12px; font-weight:800; color:var(--blue);">No iPhone / iPad (Safari):</div>
-                <div class="step-row">
-                    <span class="step-num s2">1</span>
-                    <span style="color:var(--text-muted);">Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior).</span>
-                </div>
-                <div class="step-row">
-                    <span class="step-num s2">2</span>
-                    <span style="color:var(--text-muted);">Role para baixo, toque em <strong>"Adicionar à Tela de Início"</strong> e depois em <strong>"Adicionar"</strong>.</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="toast" class="toast">Salvo!</div>
-
-    <script>
-        // =========================================================================
-        // 3. CONTROLE INTELIGENTE DE DATAS, ESTADO E PERSISTÊNCIA (24 SESSÕES)
-        // =========================================================================
-        const STORAGE_KEY = 'fullbody_24sessoes_v2';
-        let memoryFallback = {};
-
-        function safeGet(key) {
-            try { return window.localStorage.getItem(key); }
-            catch (e) { return memoryFallback[key] || null; }
-        }
-
-        function safeSet(key, val) {
-            try { window.localStorage.setItem(key, val); }
-            catch (e) { memoryFallback[key] = val; }
-        }
-
-        // Utilitários de Data no Fuso Local (YYYY-MM-DD)
-        function getTodayISO() {
-            const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function parseLocalDate(isoStr) {
-            if (!isoStr || typeof isoStr !== 'string') return new Date();
-            const parts = isoStr.split('-').map(Number);
-            if (parts.length !== 3) return new Date();
-            return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
-        }
-
-        function addDaysISO(isoStr, daysToAdd) {
-            const dt = parseLocalDate(isoStr);
-            dt.setDate(dt.getDate() + daysToAdd);
-            const y = dt.getFullYear();
-            const m = String(dt.getMonth() + 1).padStart(2, '0');
-            const d = String(dt.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function diffDaysISO(fromIso, toIso) {
-            const d1 = parseLocalDate(fromIso);
-            const d2 = parseLocalDate(toIso);
-            return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
-        }
-
-        const WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-
-        function formatDateShort(isoStr) {
-            if (!isoStr) return '--/--';
-            const dt = parseLocalDate(isoStr);
-            const wd = WEEKDAYS_SHORT[dt.getDay()];
-            const d = String(dt.getDate()).padStart(2, '0');
-            const m = String(dt.getMonth() + 1).padStart(2, '0');
-            return `${wd}, ${d}/${m}`;
-        }
-
-        function formatDateFull(isoStr) {
-            if (!isoStr) return '--/--/----';
-            const dt = parseLocalDate(isoStr);
-            const wd = WEEKDAYS_SHORT[dt.getDay()];
-            const d = String(dt.getDate()).padStart(2, '0');
-            const m = String(dt.getMonth() + 1).padStart(2, '0');
-            const y = dt.getFullYear();
-            return `${wd}, ${d}/${m}/${y}`;
-        }
-
-        function formatDateDDMM(isoStr) {
-            if (!isoStr) return '--/--';
-            const dt = parseLocalDate(isoStr);
-            return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
-        }
-
-        function getSessionWorkoutType(sessionNum) {
-            return sessionNum % 2 === 1 ? 'A' : 'B';
-        }
-
-        function createInitialState() {
-            const today = getTodayISO();
-            const state = {
-                currentSession: 1, // 1 a 24
-                activeTab: 'workout', // 'workout' ou 'diario'
-                cycleStartDate: today,
-                autoRestSeconds: 60,
-                warmupChecks: { w1: false, w2: false, w3: false, w4: false },
-                sets: {},           // sets[sessionNum][exId] = [false, false, false]
-                loads: {},          // loads[sessionNum][exId] = '4 kg'
-                reps: {},           // reps[sessionNum][exId] = ''
-                completedDates: {}, // completedDates[sessionNum] = 'YYYY-MM-DD'
-                customYoutube: {},
-                diary: {},
-                criteria: { c1: false, c2: false, c3: false }
-            };
-
-            for (let s = 1; s <= 24; s++) {
-                const type = getSessionWorkoutType(s);
-                state.sets[s] = {};
-                state.loads[s] = {};
-                state.reps[s] = {};
-                FULLBODY_PLAN[type].exercises.forEach(ex => {
-                    state.sets[s][ex.id] = Array(ex.setsCount).fill(false);
-                    state.loads[s][ex.id] = ex.defaultLoad;
-                    state.reps[s][ex.id] = '';
-                });
-            }
-
-            for (let w = 1; w <= 6; w++) {
-                state.diary[w] = { benchLoad: '', energy: 0, note: '' };
-            }
-
-            return state;
-        }
-
-        function loadState() {
-            const base = createInitialState();
-            try {
-                const raw = safeGet(STORAGE_KEY);
-                if (!raw) return base;
-                const parsed = JSON.parse(raw);
-
-                const merged = {
-                    ...base,
-                    ...parsed,
-                    cycleStartDate: parsed.cycleStartDate || getTodayISO(),
-                    completedDates: parsed.completedDates || {},
-                    warmupChecks: { ...base.warmupChecks, ...(parsed.warmupChecks || {}) },
-                    customYoutube: { ...base.customYoutube, ...(parsed.customYoutube || {}) },
-                    criteria: { ...base.criteria, ...(parsed.criteria || {}) }
-                };
-
-                for (let s = 1; s <= 24; s++) {
-                    const type = getSessionWorkoutType(s);
-                    merged.loads[s] = { ...base.loads[s], ...(parsed.loads?.[s] || {}) };
-                    merged.reps[s] = { ...base.reps[s], ...(parsed.reps?.[s] || {}) };
-                    FULLBODY_PLAN[type].exercises.forEach(ex => {
-                        const savedArr = parsed.sets?.[s]?.[ex.id];
-                        if (Array.isArray(savedArr) && savedArr.length === ex.setsCount) {
-                            merged.sets[s][ex.id] = savedArr;
-                        }
-                    });
-                }
-
-                for (let w = 1; w <= 6; w++) {
-                    merged.diary[w] = { ...base.diary[w], ...(parsed.diary?.[w] || {}) };
-                }
-
-                return merged;
-            } catch (e) {
-                return base;
-            }
-        }
-
-        let appState = loadState();
-
-        function saveState() {
-            try {
-                safeSet(STORAGE_KEY, JSON.stringify(appState));
-                updateProgressMetrics();
-            } catch (e) {}
-        }
-
-        // Calcula o cronograma dinâmico das 24 sessões (dia sim, dia não)
-        // Se uma sessão já foi concluída, as próximas seguem (+2 dias) a partir da data real em que ela foi feita!
-        function getSessionScheduleMap() {
-            const schedule = {};
-            const today = getTodayISO();
-            let anchorDate = appState.cycleStartDate || today;
-            let anchorSession = 1;
-
-            for (let s = 1; s <= 24; s++) {
-                const doneDate = appState.completedDates[s];
-                if (doneDate) {
-                    schedule[s] = {
-                        date: doneDate,
-                        isCompleted: true,
-                        status: 'done',
-                        badgeText: `Concluído em ${formatDateDDMM(doneDate)}`
-                    };
-                    anchorDate = doneDate;
-                    anchorSession = s;
-                } else {
-                    const offsetDays = (s - anchorSession) * 2;
-                    let plannedDate = addDaysISO(anchorDate, offsetDays);
-                    if (s === 1 && !doneDate) {
-                        plannedDate = appState.cycleStartDate || today;
-                    }
-                    const diff = diffDaysISO(today, plannedDate);
-                    let status = 'future';
-                    let badgeText = `Previsto: ${formatDateShort(plannedDate)}`;
-
-                    if (diff === 0) {
-                        status = 'today';
-                        badgeText = `Hoje (${formatDateDDMM(plannedDate)})`;
-                    } else if (diff < 0) {
-                        status = 'late';
-                        badgeText = `Atrasado (era ${formatDateDDMM(plannedDate)})`;
-                    }
-
-                    schedule[s] = {
-                        date: plannedDate,
-                        isCompleted: false,
-                        status,
-                        badgeText
-                    };
-                }
-            }
-            return schedule;
-        }
-
-        // =========================================================================
-        // 4. RENDERIZAÇÃO DA INTERFACE
-        // =========================================================================
-        function isSessionCompleted(sessionNum) {
-            const type = getSessionWorkoutType(sessionNum);
-            const exs = FULLBODY_PLAN[type].exercises;
-            return exs.every(ex => appState.sets[sessionNum]?.[ex.id]?.every(Boolean));
-        }
-
-        function getSessionDoneExercisesCount(sessionNum) {
-            const type = getSessionWorkoutType(sessionNum);
-            const exs = FULLBODY_PLAN[type].exercises;
-            return exs.filter(ex => appState.sets[sessionNum]?.[ex.id]?.every(Boolean)).length;
-        }
-
-        function renderAll() {
-            try {
-                const s = appState.currentSession;
-                const type = getSessionWorkoutType(s);
-                const plan = FULLBODY_PLAN[type];
-                const today = getTodayISO();
-                const schedule = getSessionScheduleMap();
-                const curSched = schedule[s];
-
-                const restSel = document.getElementById('auto-rest-select');
-                if (restSel) restSel.value = String(appState.autoRestSeconds ?? 60);
-
-                // Cabeçalho com data de hoje + fase
-                const phaseBadge = document.getElementById('phase-badge');
-                const phaseInstruction = document.getElementById('phase-instruction');
-                if (s <= 8) {
-                    phaseBadge.textContent = `Hoje: ${formatDateShort(today)} • Fase 1 (Adaptação)`;
-                    phaseBadge.className = 'brand-subtitle';
-                    phaseInstruction.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.3" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span><strong>Fase 1 (Adaptação):</strong> Pare 2 repetições antes da falha. Foque na técnica limpa e energia.</span>`;
-                } else {
-                    phaseBadge.textContent = `Hoje: ${formatDateShort(today)} • Fase 2 (Progressão)`;
-                    phaseBadge.className = 'brand-subtitle phase-2';
-                    phaseInstruction.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.3" style="flex-shrink:0;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span><strong>Fase 2 (Progressão):</strong> Atingiu o topo das repetições nas 3 séries com boa postura? Suba 1–2 kg.</span>`;
-                }
-
-                document.getElementById('today-date-banner').textContent = `Hoje: ${formatDateFull(today)} • Dia Sim, Dia Não`;
-                document.getElementById('session-header-title').textContent = `Sessão #${s} de 24 • ${plan.title}`;
-
-                const badgeEl = document.getElementById('session-date-badge');
-                badgeEl.textContent = curSched.badgeText;
-                badgeEl.className = `date-status-badge ${curSched.status}`;
-
-                renderSessionScroller(schedule);
-                renderMainTabs();
-
-                if (appState.activeTab === 'diario') {
-                    document.getElementById('view-workout').classList.add('hidden');
-                    document.getElementById('view-diario').classList.remove('hidden');
-                    renderCalendarAndHistory(schedule);
-                    renderDiary();
-                    renderCriteria();
-                } else {
-                    document.getElementById('view-diario').classList.add('hidden');
-                    document.getElementById('view-workout').classList.remove('hidden');
-                    renderWorkoutToolbar(curSched);
-                    renderWarmup();
-                    renderExercises();
-                }
-
-                updateProgressMetrics();
-            } catch (err) {
-                console.error('Erro na renderização:', err);
-            }
-        }
-
-        function renderSessionScroller(schedule) {
-            const scroller = document.getElementById('session-scroller');
-            scroller.innerHTML = '';
-
-            for (let s = 1; s <= 24; s++) {
-                const type = getSessionWorkoutType(s);
-                const isSelected = appState.currentSession === s;
-                const isDone = isSessionCompleted(s);
-                const sched = schedule[s];
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => selectSession(s);
-                btn.className = `session-pill type-${type} ${isSelected ? 'selected' : ''} ${isDone ? 'completed' : ''}`;
-                btn.innerHTML = `
-                    <span class="session-pill-num">#${s}</span>
-                    <span class="session-pill-type">${isDone ? '✓ ' : ''}FB ${type}</span>
-                    <span class="session-pill-date">${formatDateDDMM(sched.date)}</span>
-                `;
-                scroller.appendChild(btn);
-
-                if (isSelected) {
-                    setTimeout(() => {
-                        try {
-                            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                        } catch (e) {}
-                    }, 30);
-                }
-            }
-        }
-
-        function renderMainTabs() {
-            const s = appState.currentSession;
-            const type = getSessionWorkoutType(s);
-            const plan = FULLBODY_PLAN[type];
-            const doneExs = getSessionDoneExercisesCount(s);
-
-            const tabW = document.getElementById('tab-btn-workout');
-            const tabD = document.getElementById('tab-btn-diario');
-
-            document.getElementById('tab-workout-title').textContent = `${plan.title} (#${s})`;
-            document.getElementById('tab-workout-sub').textContent = `${doneExs}/${plan.exercises.length} exercícios concluídos`;
-
-            if (appState.activeTab === 'workout') {
-                tabW.className = `main-tab-btn active-${type}`;
-                tabD.className = 'main-tab-btn';
-            } else {
-                tabW.className = 'main-tab-btn';
-                tabD.className = 'main-tab-btn active-D';
-            }
-        }
-
-        function renderWorkoutToolbar(curSched) {
-            const s = appState.currentSession;
-            const type = getSessionWorkoutType(s);
-            const plan = FULLBODY_PLAN[type];
-            const doneExs = getSessionDoneExercisesCount(s);
-            const allDone = doneExs === plan.exercises.length;
-
-            // Barra de data da sessão
-            const dateLabel = document.getElementById('session-date-label');
-            const dateInput = document.getElementById('session-date-input');
-            const btnToday = document.getElementById('btn-set-today');
-
-            dateLabel.textContent = allDone ? 'Treinado em:' : (s === 1 ? 'Início / Data:' : 'Data prevista:');
-            dateInput.value = curSched.date;
-            btnToday.classList.toggle('hidden', curSched.date === getTodayISO());
-            document.getElementById('cycle-start-info').textContent = `Início do ciclo: ${formatDateDDMM(appState.cycleStartDate)}`;
-
-            const focusBtn = document.getElementById('btn-start-focus');
-            focusBtn.className = `btn-focus-mode type-${type}`;
-
-            const completeBtn = document.getElementById('btn-complete-session');
-            completeBtn.className = `btn-session-complete ${allDone ? 'done' : ''}`;
-            document.getElementById('label-complete-session').textContent = allDone
-                ? `Concluída em ${formatDateDDMM(appState.completedDates[s] || getTodayISO())} ✓`
-                : `Concluir Sessão #${s} Hoje (${doneExs}/${plan.exercises.length})`;
-        }
-
-        function renderCalendarAndHistory(schedule) {
-            const startInput = document.getElementById('cycle-start-input');
-            if (startInput) startInput.value = appState.cycleStartDate;
-
-            const lastSched = schedule[24];
-            const endEstEl = document.getElementById('cycle-end-estimate');
-            if (endEstEl && lastSched) {
-                endEstEl.textContent = `Previsão de término (#24): ${formatDateFull(lastSched.date)}`;
-            }
-
-            // Grade visual das 24 sessões
-            const gridEl = document.getElementById('calendar-24-grid');
-            if (gridEl) {
-                gridEl.innerHTML = '';
-                for (let s = 1; s <= 24; s++) {
-                    const type = getSessionWorkoutType(s);
-                    const sc = schedule[s];
-                    const cell = document.createElement('button');
-                    cell.type = 'button';
-                    cell.onclick = () => selectSession(s);
-                    cell.className = `cal-cell ${sc.status}`;
-                    cell.innerHTML = `
-                        <span style="font-size:10px; font-weight:800; color:${sc.isCompleted ? 'var(--emerald)' : 'var(--text-main)'};">#${s} • FB ${type}</span>
-                        <span style="font-size:10px; font-weight:700; color:var(--text-muted);">${formatDateDDMM(sc.date)}</span>
-                        <span style="font-size:9px; font-weight:800; color:${sc.isCompleted ? '#6ee7b7' : sc.status === 'today' ? '#fcd34d' : sc.status === 'late' ? '#fda4af' : 'var(--text-dim)'};">
-                            ${sc.isCompleted ? 'Feito ✓' : sc.status === 'today' ? 'Hoje' : sc.status === 'late' ? 'Atrasado' : 'Previsto'}
-                        </span>
-                    `;
-                    gridEl.appendChild(cell);
-                }
-            }
-
-            // Linha do tempo cronológica dos treinos realizados
-            const timelineEl = document.getElementById('history-timeline-list');
-            const streakSubEl = document.getElementById('history-streak-sub');
-            if (!timelineEl) return;
-
-            const completedList = [];
-            for (let s = 1; s <= 24; s++) {
-                if (isSessionCompleted(s)) {
-                    const dateStr = appState.completedDates[s] || schedule[s].date;
-                    const type = getSessionWorkoutType(s);
-                    const benchOrPushLoad = type === 'A'
-                        ? (appState.loads[s]?.fa1 || '4 kg')
-                        : (appState.loads[s]?.fb4 || '3 kg');
-                    completedList.push({
-                        sessionNum: s,
-                        date: dateStr,
-                        type,
-                        planTitle: FULLBODY_PLAN[type].title,
-                        highlightLoad: type === 'A' ? `Supino: ${benchOrPushLoad}` : `Desenv.: ${benchOrPushLoad}`
-                    });
-                }
-            }
-
-            // Ordena do mais recente para o mais antigo
-            completedList.sort((a, b) => b.date.localeCompare(a.date) || b.sessionNum - a.sessionNum);
-
-            if (completedList.length === 0) {
-                streakSubEl.textContent = 'Nenhum treino concluído ainda • Seu primeiro treino começa hoje!';
-                timelineEl.innerHTML = `
-                    <div style="text-align:center; padding:16px; background:var(--bg-input); border:1px dashed var(--border-strong); border-radius:var(--radius-md); font-size:12px; color:var(--text-muted);">
-                        Conclua as séries da <strong>Sessão #1</strong> para registrar automaticamente a data de hoje no seu histórico.
-                    </div>
-                `;
-                return;
-            }
-
-            const firstDate = completedList[completedList.length - 1].date;
-            const lastDate = completedList[0].date;
-            streakSubEl.textContent = `${completedList.length} treino(s) registrado(s) • Início: ${formatDateDDMM(firstDate)} • Último: ${formatDateDDMM(lastDate)}`;
-
-            timelineEl.innerHTML = completedList.map(item => `
-                <div class="history-timeline-item">
-                    <div>
-                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                            <span style="font-size:12px; font-weight:800; color:var(--emerald);">${formatDateFull(item.date)}</span>
-                            <span class="badge-tag ${item.type === 'A' ? 'emerald' : 'blue'}">${item.planTitle}</span>
-                        </div>
-                        <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">
-                            Sessão #${item.sessionNum} • 6/6 exercícios concluídos • ${escapeHtml(item.highlightLoad)}
-                        </div>
-                    </div>
-                    <input
-                        type="date"
-                        class="date-input-native"
-                        value="${item.date}"
-                        onchange="updateCompletedSessionDate(${item.sessionNum}, this.value)"
-                        title="Editar data em que esta sessão foi realizada"
-                    >
-                </div>
-            `).join('');
-        }
-                ]
-            },
-            B: {
-                title: 'Full Body B',
-                subtitle: 'Peito, Tração/Barra Fixa, Posterior, Ombros, Bíceps & Core',
-                accent: 'blue',
-                exercises: [
-                    {
-                        id: 'fb1',
-                        name: '1. Flexão de Braço Inclinada no Banco',
-                        tag: 'Banco Reto',
-                        meta: '3 x 8–12',
-                        setsCount: 3,
-                        suggested: 'Peso do corpo',
-                        defaultLoad: 'Corpo',
-                        tip: 'Constrói consciência corporal de prancha + empurrar, recrutando peitoral, tríceps e abdômen juntos.',
-                        ytQuery: '
+    <!-- Main Navigation Tabs -->
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-action="switch-tab" data-tab="workout">🏋️ Treino do Dia</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="history">📅 Histórico & Datas</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="guide">⚙️ Guia & PWA</button>
+    </nav>
+
+    <!-- TAB 1: WORKOUT VIEW -->
+    <section id="tab-workout">
+      <div class="session-panel">
+        <div class="session-header">
+          <div class="session-title-group">
+            <h2 id="currentSessionTitle">
+              Sessão #1 <span class="badge badge-a">Full Body A</span>
+            </h2>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;" id="curr
