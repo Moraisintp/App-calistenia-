@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" id="dynamicFavicon" type="image/png" />
   <link rel="apple-touch-icon" id="dynamicAppleIcon" />
-  <title>Full Body 6 Semanas • Calistenia & Halteres</title>
+  <title>Full Body 6 Semanas • Calistenia, Halteres & IA</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -25,6 +25,8 @@
       --primary-soft: rgba(16, 185, 129, 0.14);
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
+      --ai: #a855f7;
+      --ai-soft: rgba(168, 85, 247, 0.16);
       --warn: #f59e0b;
       --warn-soft: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
@@ -44,7 +46,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 105px;
+      padding-bottom: 112px;
       min-height: 100vh;
     }
 
@@ -178,6 +180,12 @@
       color: var(--accent);
     }
 
+    .btn-ai {
+      background: var(--ai-soft);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+    }
+
     .btn-warn {
       background: var(--warn-soft);
       border-color: rgba(245, 158, 11, 0.4);
@@ -264,19 +272,19 @@
     /* Navigation Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 12px;
     }
 
     .tab-btn {
-      padding: 10px 8px;
+      padding: 10px 4px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       cursor: pointer;
       text-align: center;
     }
@@ -285,6 +293,12 @@
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    .tab-btn[data-tab="ai"].active {
+      background: var(--ai-soft);
+      border-color: var(--ai);
+      color: #e9d5ff;
     }
 
     /* Session Selector Strip */
@@ -449,7 +463,13 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .ex-head-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .ex-tag {
@@ -548,7 +568,7 @@
       color: #042f2e;
     }
 
-    /* History & Guide View */
+    /* AI Coach Tab */
     .card-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -564,6 +584,98 @@
       color: #fff;
     }
 
+    .ai-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .ai-online {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .ai-offline-mode {
+      background: var(--ai-soft);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chat-box {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 230px;
+      max-height: 380px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      max-width: 92%;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .msg-user {
+      background: var(--primary-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .msg-ai {
+      background: var(--surface-2);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #f1f5f9;
+      align-self: flex-start;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-textarea {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      resize: none;
+      height: 44px;
+      outline: none;
+    }
+
+    .chat-textarea:focus {
+      border-color: var(--ai);
+    }
+
+    /* History & Guide View */
     .logo-preview-card {
       display: flex;
       align-items: center;
@@ -631,7 +743,7 @@
       background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 9px 12px;
       z-index: 40;
     }
 
@@ -641,6 +753,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
@@ -649,16 +768,26 @@
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: var(--primary);
-      min-width: 72px;
+      min-width: 68px;
     }
 
     .timer-display.running {
       color: var(--warn);
     }
 
+    .timer-display.urgent {
+      color: #ef4444;
+      animation: pulseUrgent 0.6s infinite alternate;
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
     .timer-presets {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -767,18 +896,6 @@
       margin-bottom: 8px;
     }
 
-    .code-copy-box {
-      width: 100%;
-      background: #090e1a;
-      color: #38bdf8;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-      font-family: monospace;
-      font-size: 0.72rem;
-      margin-top: 6px;
-    }
-
     .hidden {
       display: none !important;
     }
@@ -806,15 +923,15 @@
           </div>
           <div class="brand">
             <h1>Full Body <span class="brand-tag">6 SEMANAS</span></h1>
-            <p>Calistenia + Halteres • Dia Sim, Dia Não (24 Sessões)</p>
+            <p>Calistenia + Halteres + Coach Gemini IA</p>
           </div>
         </div>
         <div class="top-actions">
           <button type="button" class="btn btn-primary btn-sm" id="btnInstallHeader" data-action="install-app">
-            📲 Instalar App
+            📲 Instalar
           </button>
           <button type="button" class="btn btn-sm" id="btnWakeLock" data-action="toggle-wake">
-            ☀️ Tela Acesa: OFF
+            ☀️ Tela: OFF
           </button>
         </div>
       </div>
@@ -843,9 +960,10 @@
 
     <!-- Main Navigation Tabs -->
     <nav class="tabs">
-      <button type="button" class="tab-btn active" data-action="switch-tab" data-tab="workout">🏋️ Treino do Dia</button>
-      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="history">📅 Histórico & Datas</button>
-      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="guide">⚙️ Guia & PWA</button>
+      <button type="button" class="tab-btn active" data-action="switch-tab" data-tab="workout">🏋️ Treino</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="ai">🤖 Coach IA</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="history">📅 Datas</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="guide">⚙️ PWA</button>
     </nav>
 
     <!-- TAB 1: WORKOUT VIEW -->
@@ -862,10 +980,10 @@
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-accent btn-sm" data-action="open-active-mode">
-              ▶️ Modo Treino Ativo
+              ▶️ Modo Ativo
             </button>
             <button type="button" class="btn btn-primary btn-sm" id="btnCompleteSession" data-action="toggle-session-done">
-              ✅ Concluir Sessão
+              ✅ Concluir
             </button>
           </div>
         </div>
@@ -903,7 +1021,54 @@
       <div class="exercise-list" id="exerciseList"></div>
     </section>
 
-    <!-- TAB 2: HISTORY & DATES VIEW -->
+    <!-- TAB 2: AI COACH VIEW (GEMINI INTEGRATION) -->
+    <section id="tab-ai" class="hidden">
+      <div class="card-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <h3 style="margin:0;">🤖 Coach Gemini IA • Ajustes & Substituições</h3>
+          <span id="aiConnectionBadge" class="ai-status-pill ai-offline-mode">⚡ Modo Guia Local Ativo</span>
+        </div>
+        <p style="font-size:0.79rem;color:var(--text-muted);margin-bottom:10px;">
+          A IA já conhece sua sessão atual, suas cargas registradas e seus equipamentos (banco reto, halteres 40 kg, barra fixa e fita de suspensão).
+        </p>
+
+        <div class="quick-prompts">
+          <button type="button" class="btn btn-ai btn-sm" data-action="ai-quick" data-prompt="Quais exercícios da sessão de hoje eu posso substituir caso sinta desconforto no ombro ou lombar, usando apenas meus equipamentos?">
+            🔄 Substituir exercício
+          </button>
+          <button type="button" class="btn btn-ai btn-sm" data-action="ai-quick" data-prompt="Analise as cargas e repetições que registrei até agora e me diga o que ajustar na próxima sessão.">
+            📈 Ajustar cargas
+          </button>
+          <button type="button" class="btn btn-ai btn-sm" data-action="ai-quick" data-prompt="Como adaptar o treino de hoje para aumentar minha força na barra fixa e dar mais volume para bíceps e peito sem esgotar minha energia?">
+            💪 Foco Peito/Bíceps/Barra
+          </button>
+          <button type="button" class="btn btn-sm" data-action="clear-ai-chat">
+            🧹 Limpar chat
+          </button>
+        </div>
+
+        <div class="chat-box" id="aiChatBox"></div>
+
+        <div class="chat-input-row">
+          <textarea id="aiUserInput" class="chat-textarea" placeholder="Pergunte sobre substituições, cargas, execução ou postura..."></textarea>
+          <button type="button" class="btn btn-primary" id="btnSendAi" data-action="send-ai">Enviar</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>🔑 Conectar Chave Gratuita do Gemini (Opcional)</h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">
+          Para respostas completas em tempo real do <strong>Gemini 2.5 Flash</strong>, gere uma API Key gratuita no <strong>Google AI Studio</strong> e cole abaixo (fica salva apenas no seu aparelho, nunca no GitHub):
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="password" id="geminiApiKeyInput" class="date-input" style="flex:1;min-width:190px;" placeholder="Cole sua chave AIzaSy..." />
+          <button type="button" class="btn btn-primary btn-sm" data-action="save-api-key">Salvar Chave</button>
+          <button type="button" class="btn btn-danger btn-sm" data-action="remove-api-key">Remover</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORY & DATES VIEW -->
     <section id="tab-history" class="hidden">
       <div class="card-box">
         <h3>📅 Controle de Início e Sequência Dia Sim, Dia Não</h3>
@@ -926,7 +1091,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: GUIDE & PWA EXPORT -->
+    <!-- TAB 4: GUIDE & PWA EXPORT -->
     <section id="tab-guide" class="hidden">
       <div class="card-box">
         <h3>🎨 Ícone Exclusivo na Tela Inicial (Android & iOS)</h3>
@@ -940,7 +1105,7 @@
           </div>
         </div>
         <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
-          Para o navegador instalar com essa logo oficial e funcionar offline no GitHub Pages, coloque <strong>index.html</strong>, <strong>manifest.json</strong> e <strong>sw.js</strong> na mesma pasta do repositório:
+          Para instalar com essa logo oficial no GitHub Pages, envie <strong>index.html</strong>, <strong>manifest.json</strong> e <strong>sw.js</strong> para a mesma pasta do repositório:
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" data-action="install-app">📲 Instalar Agora</button>
@@ -965,9 +1130,14 @@
       </div>
 
       <div class="card-box">
-        <h3>💾 Backup dos Seus Dados</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn btn-sm" data-action="export-backup">📤 Exportar Progresso (JSON)</button>
+        <h3>💾 Backup & Restauração dos Seus Dados</h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">
+          Seus treinos ficam salvos automaticamente no aparelho. Use os botões abaixo se quiser fazer uma cópia de segurança ou transferir para outro celular:
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" data-action="export-backup">📤 Exportar Backup (JSON)</button>
+          <button type="button" class="btn btn-accent btn-sm" data-action="trigger-import">📥 Importar Backup (JSON)</button>
+          <input type="file" id="importBackupInput" accept=".json,application/json" class="hidden" />
           <button type="button" class="btn btn-danger btn-sm" data-action="reset-all">🗑️ Zerar Todo Histórico</button>
         </div>
       </div>
@@ -977,9 +1147,14 @@
   <!-- Bottom Rest Timer -->
   <div class="timer-bar">
     <div class="timer-inner">
-      <div>
-        <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;">Descanso / Prancha</div>
-        <div class="timer-display" id="timerDisplay">00:00</div>
+      <div class="timer-left">
+        <div>
+          <div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;">Descanso / Prancha</div>
+          <div class="timer-display" id="timerDisplay">00:00</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnSoundToggle" data-action="toggle-sound" title="Ativar/Silenciar bipe">
+          🔊 Som: ON
+        </button>
       </div>
       <div class="timer-presets">
         <button type="button" class="btn btn-sm" data-action="start-timer" data-sec="30">30s</button>
@@ -1050,7 +1225,7 @@
       </div>
 
       <div style="background:var(--surface-2);padding:10px;border-radius:10px;margin-bottom:12px;">
-        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px;">Toque na série concluída (dispara descanso de 60s):</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px;">Toque na série concluída (dispara descanso de 60s com bipe):</div>
         <div style="display:flex;gap:10px;align-items:center;justify-content:center;" id="activeSetsContainer"></div>
       </div>
 
@@ -1070,13 +1245,13 @@
       </div>
       <div class="checklist-steps">
         <div class="step-box">
-          <strong>1. Abra no Chrome ou Safari:</strong> Se você abriu o link dentro do app do GitHub ou WhatsApp, toque nos <strong>3 pontinhos (⋮)</strong> e escolha <strong>"Abrir no Chrome"</strong> primeiro.
+          <strong>1. Abra no Chrome ou Safari:</strong> Se abriu pelo app do GitHub ou WhatsApp, toque nos <strong>3 pontinhos (⋮)</strong> e escolha <strong>"Abrir no Chrome"</strong>.
         </div>
         <div class="step-box">
-          <strong>2. Adicione à Tela Inicial:</strong> No Chrome, toque nos <strong>3 pontinhos (⋮)</strong> → <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar aplicativo"</strong>. No iPhone (Safari), toque em <strong>Compartilhar</strong> → <strong>"Adicionar à Tela de Início"</strong>.
+          <strong>2. Suba os arquivos no GitHub:</strong> Envie <code>manifest.json</code> e <code>sw.js</code> para a mesma pasta do <code>index.html</code> no repositório.
         </div>
         <div class="step-box">
-          <strong>3. Arquivos para o GitHub Pages:</strong> Baixe ou copie o <code>manifest.json</code> e o <code>sw.js</code> para a mesma pasta do <code>index.html</code> no repositório.
+          <strong>3. Adicione à Tela Inicial:</strong> No Chrome, toque nos <strong>3 pontinhos (⋮)</strong> → <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
         </div>
       </div>
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -1111,6 +1286,7 @@
           reps: "10–12 reps",
           defaultLoad: "4–6 kg/lado",
           ytQuery: "supino reto com halteres execucao correta",
+          altOffline: "Substituições para Supino Reto: 1) Flexão de braço inclinada com mãos no banco reto (menor pressão no ombro); 2) Floor Press (supino deitado no chão com halteres, limitando a descida dos cotovelos).",
           steps: [
             "Posição: Deite no banco reto, pés firmes no chão e escápulas encaixadas.",
             "Movimento: Desça os halteres controlando em 3s até a linha do peito (cotovelos a ~45°) e empurre em 1s.",
@@ -1126,6 +1302,7 @@
           reps: "10–12 reps/lado",
           defaultLoad: "5–8 kg",
           ytQuery: "remada unilateral serrote com halter no banco",
+          altOffline: "Substituições para Remada Serrote: 1) Remada australiana na fita de suspensão presa na barra da porta; 2) Remada curvada com dois halteres apoiando o peito inclinado.",
           steps: [
             "Posição: Apoie um joelho e a mesma mão no banco, coluna reta.",
             "Movimento: Puxe o halter em direção ao quadril (não ao ombro), esmagando as costas.",
@@ -1141,6 +1318,7 @@
           reps: "10–12 reps",
           defaultLoad: "6–10 kg total",
           ytQuery: "agachamento goblet com halter execucao",
+          altOffline: "Substituições para Agachamento Globet: 1) Agachamento senta-e-levanta no banco reto (controla profundidade e protege joelhos); 2) Agachamento livre sem peso.",
           steps: [
             "Posição: Segure 1 halter junto ao peito com os dois braços e pés na largura dos ombros.",
             "Movimento: Desça empurrando o quadril para trás e mantendo o peito aberto; suba empurrando o chão.",
@@ -1156,6 +1334,7 @@
           reps: "10–12 reps",
           defaultLoad: "3–4 kg/lado",
           ytQuery: "rosca direta com halteres postura correta",
+          altOffline: "Substituições para Rosca Direta: 1) Rosca alternada sentado no banco reto (elimina impulso da lombar); 2) Rosca martelo com halteres (mais confortável para punhos).",
           steps: [
             "Posição: Em pé, abdômen contraído e cotovelos travados ao lado das costelas.",
             "Movimento: Suba o peso contraindo o bíceps sem jogar os cotovelos para frente; desça em 3s.",
@@ -1171,6 +1350,7 @@
           reps: "10–15 reps",
           defaultLoad: "Peso corporal",
           ytQuery: "abdominal infra no chao execucao correta",
+          altOffline: "Substituições para Abdominal Infra: 1) Elevação alternada de joelhos deitado no chão (reduz carga na lombar); 2) Dead Bug (inseto morto) com lombar colada no chão.",
           steps: [
             "Posição: Deitado de costas, mãos ao lado do quadril e lombar colada no chão.",
             "Movimento: Eleve as pernas (joelhos levemente flexionados) tirando levemente o quadril do chão e desça devagar.",
@@ -1186,6 +1366,7 @@
           reps: "25–40 seg",
           defaultLoad: "Peso corporal",
           ytQuery: "prancha abdominal alinhamento correto",
+          altOffline: "Substituições para Prancha: 1) Prancha inclinada com antebraços apoiados no banco reto; 2) Prancha com joelhos apoiados no colchonete mantendo glúteos contraídos.",
           steps: [
             "Posição: Cotovelos abaixo dos ombros, corpo alinhado da cabeça aos calcanhares.",
             "Movimento: Contraia abdômen e glúteos com força máxima respirando curto.",
@@ -1204,6 +1385,7 @@
           reps: "8–12 reps",
           defaultLoad: "Peso corporal",
           ytQuery: "flexao de braco inclinada no banco execucao",
+          altOffline: "Substituições para Flexão Inclinada: 1) Supino reto com halteres leves no banco; 2) Flexão na parede ou bancada mais alta se os punhos incomodarem.",
           steps: [
             "Posição: Mãos apoiadas na borda do banco reto, corpo firme em prancha.",
             "Movimento: Desça o peito até encostar próximo à borda do banco em 3s e empurre até estender os braços.",
@@ -1219,6 +1401,7 @@
           reps: "6–10 reps",
           defaultLoad: "Peso corporal",
           ytQuery: "remada australiana fita de suspensao pegada supinada",
+          altOffline: "Substituições para Remada na Fita: 1) Isometria/negativa na barra fixa com pegada supinada usando banquinho; 2) Remada serrote unilateral no banco reto.",
           steps: [
             "Posição: Prenda a fita na barra da porta, segure com as palmas para você e incline o corpo.",
             "Movimento: Puxe o peito em direção às mãos unindo as escápulas e ativando o bíceps.",
@@ -1234,6 +1417,7 @@
           reps: "10–12 reps",
           defaultLoad: "4–6 kg/lado",
           ytQuery: "stiff com halteres execucao coluna reta",
+          altOffline: "Substituições para Stiff: 1) Elevação pélvica com costas apoiadas no banco reto (foca em glúteos e posteriores sem exigir flexibilidade lombar); 2) Bom-dia sem carga.",
           steps: [
             "Posição: Pés na largura do quadril, joelhos semiflexionados e coluna neutra.",
             "Movimento: Empurre o quadril para trás descendo os halteres rente às canelas até alongar posterior; suba contraindo glúteos.",
@@ -1249,6 +1433,7 @@
           reps: "10–12 reps",
           defaultLoad: "3–4 kg/lado",
           ytQuery: "desenvolvimento de ombros com halteres sentado",
+          altOffline: "Substituições para Desenvolvimento: 1) Elevação lateral com halteres leves (2–3 kg) com cotovelos semiflexionados; 2) Desenvolvimento com pegada neutra (palmas para dentro).",
           steps: [
             "Posição: Sentado no banco, abdômen firme e halteres na altura das orelhas.",
             "Movimento: Empurre os halteres para cima sem bater um no outro e desça controlando.",
@@ -1264,6 +1449,7 @@
           reps: "10–12 reps",
           defaultLoad: "3–5 kg/lado",
           ytQuery: "rosca martelo com halteres execucao",
+          altOffline: "Substituições para Rosca Martelo: 1) Rosca direta com halteres ou barra; 2) Rosca concentrada apoiando o cotovelo na parte interna da coxa sentado no banco.",
           steps: [
             "Posição: Pegada neutra (palmas voltadas uma para a outra), cotovelos fixos.",
             "Movimento: Flexione os cotovelos levando os halteres até a altura do peito e desça lento.",
@@ -1279,6 +1465,7 @@
           reps: "12–15 reps",
           defaultLoad: "Peso corporal",
           ytQuery: "abdominal supra no chao execucao correta",
+          altOffline: "Substituições para Abdominal Supra: 1) Abdominal curto com pernas apoiadas em cima do banco reto (90 graus); 2) Prancha abdominal isométrica.",
           steps: [
             "Posição: Joelhos flexionados, pés no chão e mãos atrás da cabeça sem puxar o pescoço.",
             "Movimento: Suba tirando apenas as escápulas do chão e soltando todo o ar na contração.",
@@ -1287,7 +1474,7 @@
         }
       ];
 
-      var STORAGE_KEY = "fullbody_6w_pwa_v5";
+      var STORAGE_KEY = "fullbody_6w_pwa_data";
 
       function pad2(n) {
         return n < 10 ? "0" + n : String(n);
@@ -1327,10 +1514,23 @@
           selectedSession: 1,
           sessions: {},
           customYt: {},
-          warmups: [false, false, false, false]
+          warmups: [false, false, false, false],
+          soundEnabled: true,
+          apiKey: "",
+          chatHistory: [
+            {
+              role: "ai",
+              text: "Olá! Sou seu Coach IA integrado à ficha Full Body 6 Semanas.\n\nPosso sugerir substituições usando seus equipamentos (banco reto, halteres de 40 kg, barra montável, barra fixa e fita de suspensão) ou ajustar suas cargas e séries. Toque em um atalho acima ou escreva sua dúvida!"
+            }
+          ]
         };
         try {
-          var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fullbody_6w_pwa_v4") || localStorage.getItem("fullbody_6w_pwa_v3");
+          var raw =
+            localStorage.getItem(STORAGE_KEY) ||
+            localStorage.getItem("fullbody_6w_pwa_v6") ||
+            localStorage.getItem("fullbody_6w_pwa_v5") ||
+            localStorage.getItem("fullbody_6w_pwa_v4") ||
+            localStorage.getItem("fullbody_6w_pwa_v3");
           if (raw) {
             var parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object") {
@@ -1339,6 +1539,11 @@
               base.sessions = parsed.sessions || {};
               base.customYt = parsed.customYt || {};
               base.warmups = Array.isArray(parsed.warmups) ? parsed.warmups : base.warmups;
+              if (typeof parsed.soundEnabled === "boolean") base.soundEnabled = parsed.soundEnabled;
+              base.apiKey = parsed.apiKey || "";
+              if (Array.isArray(parsed.chatHistory) && parsed.chatHistory.length > 0) {
+                base.chatHistory = parsed.chatHistory;
+              }
             }
           }
         } catch (err) {}
@@ -1378,7 +1583,7 @@
         return addDaysISO(state.startDate, (sessNum - 1) * 2);
       }
 
-      // Safe Rounded Rect Helper (100% compatible with all Android WebViews & Safari)
+      // Safe Rounded Rect Helper
       function fillRoundedRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -1481,23 +1686,23 @@
           wakeLockObj.release().then(function () {
             wakeLockObj = null;
             btn.classList.remove("wake-active");
-            btn.textContent = "☀️ Tela Acesa: OFF";
+            btn.textContent = "☀️ Tela: OFF";
             showToast("Bloqueio de tela liberado.");
           }).catch(function () {
             wakeLockObj = null;
             btn.classList.remove("wake-active");
-            btn.textContent = "☀️ Tela Acesa: OFF";
+            btn.textContent = "☀️ Tela: OFF";
           });
         } else {
           navigator.wakeLock.request("screen").then(function (lock) {
             wakeLockObj = lock;
             btn.classList.add("wake-active");
-            btn.textContent = "☀️ Tela Acesa: ON";
+            btn.textContent = "☀️ Tela: ON";
             showToast("Tela mantida acesa durante o treino!");
             lock.addEventListener("release", function () {
               wakeLockObj = null;
               btn.classList.remove("wake-active");
-              btn.textContent = "☀️ Tela Acesa: OFF";
+              btn.textContent = "☀️ Tela: OFF";
             });
           }).catch(function () {
             showToast("Abra no Chrome (fora de preview) para ativar Tela Acesa.");
@@ -1505,7 +1710,73 @@
         }
       }
 
-      // Rest Timer
+      // Persistent Web Audio Engine (Unlocked on user tap so mobile browsers NEVER mute the 10s countdown)
+      var sharedAudioCtx = null;
+
+      function unlockAudioContext() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!sharedAudioCtx) {
+            sharedAudioCtx = new Ctx();
+          }
+          if (sharedAudioCtx.state === "suspended") {
+            sharedAudioCtx.resume();
+          }
+          return sharedAudioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, durationMs, volume) {
+        if (!state.soundEnabled) return;
+        try {
+          var ctx = unlockAudioContext();
+          if (!ctx) return;
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          var now = ctx.currentTime;
+          var durSec = (durationMs || 120) / 1000;
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq || 880, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.25, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + durSec + 0.02);
+        } catch (e) {}
+      }
+
+      function playFinishTripleBeep() {
+        if (navigator.vibrate) {
+          try { navigator.vibrate([220, 90, 220, 90, 320]); } catch (e) {}
+        }
+        if (!state.soundEnabled) return;
+        playTone(1046, 130, 0.3);
+        setTimeout(function () { playTone(1046, 130, 0.3); }, 170);
+        setTimeout(function () { playTone(1318, 280, 0.34); }, 340);
+      }
+
+      function updateSoundButtonUI() {
+        var btn = document.getElementById("btnSoundToggle");
+        if (!btn) return;
+        if (state.soundEnabled) {
+          btn.textContent = "🔊 Som: ON";
+          btn.classList.remove("btn-danger");
+        } else {
+          btn.textContent = "🔇 Som: OFF";
+          btn.classList.add("btn-danger");
+        }
+      }
+
+      // Rest Timer with 10-second audible countdown
       var timerInterval = null;
       var timerRemaining = 0;
 
@@ -1515,48 +1786,45 @@
         var mins = pad2(Math.floor(timerRemaining / 60));
         var secs = pad2(timerRemaining % 60);
         el.textContent = mins + ":" + secs;
-        if (timerRemaining > 0) {
-          el.classList.add("running");
-        } else {
-          el.classList.remove("running");
-        }
-      }
 
-      function beepFinish() {
-        try {
-          if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) {
-            var ctx = new Ctx();
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.value = 880;
-            gain.gain.value = 0.15;
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            setTimeout(function () {
-              osc.stop();
-              ctx.close();
-            }, 350);
-          }
-        } catch (e) {}
+        el.classList.remove("running", "urgent");
+        if (timerRemaining > 0 && timerRemaining <= 10) {
+          el.classList.add("urgent");
+        } else if (timerRemaining > 10) {
+          el.classList.add("running");
+        }
       }
 
       function startTimer(seconds) {
         stopTimer();
+        unlockAudioContext();
         timerRemaining = Number(seconds) || 60;
         updateTimerUI();
-        showToast("Cronômetro iniciado: " + timerRemaining + "s");
+
+        // Confirmation beep immediately upon starting timer
+        playTone(620, 90, 0.16);
+        showToast("⏱️ Timer: " + timerRemaining + "s (bipe nos últimos 10s)");
+
         timerInterval = setInterval(function () {
           timerRemaining -= 1;
-          if (timerRemaining <= 0) {
+
+          if (timerRemaining > 0 && timerRemaining <= 10) {
+            updateTimerUI();
+            if (navigator.vibrate) {
+              try { navigator.vibrate(timerRemaining <= 3 ? 80 : 40); } catch (e) {}
+            }
+            // Escalating pitch in the last 3 seconds
+            if (timerRemaining <= 3) {
+              playTone(980, 140, 0.28);
+            } else {
+              playTone(760, 100, 0.22);
+            }
+          } else if (timerRemaining <= 0) {
             timerRemaining = 0;
             updateTimerUI();
             stopTimer();
-            beepFinish();
-            showToast("⏰ Tempo concluído! Próxima série.");
+            playFinishTripleBeep();
+            showToast("🔔 Tempo concluído! Volte para a série.");
           } else {
             updateTimerUI();
           }
@@ -1570,6 +1838,177 @@
         }
         timerRemaining = 0;
         updateTimerUI();
+      }
+
+      // AI COACH LOGIC
+      function buildWorkoutContextText() {
+        var sessNum = state.selectedSession;
+        var type = getSessionType(sessNum);
+        var list = getExercisesForSession(sessNum);
+        var sData = getSessionData(sessNum);
+        var lines = [
+          "Sessão atual: #" + sessNum + " de 24 (Full Body " + type + ").",
+          "Equipamentos disponíveis em casa: banco de supino reto, 2 kits de halteres somando 40 kg + barra montável, barra fixa de porta e fita de suspensão.",
+          "Perfil do aluno: retomando do sedentarismo, foco em aumentar disposição, força e hipertrofia inicial (ênfase em peito, bíceps e abdômen) sem fadiga excessiva.",
+          "Exercícios da sessão atual:"
+        ];
+        list.forEach(function (ex) {
+          var ld = sData.loads[ex.id] || ex.defaultLoad;
+          var rp = sData.reps[ex.id] || "não registrado";
+          lines.push("- " + ex.name + " (" + ex.sets + "x " + ex.reps + ") | Carga: " + ld + " | Reps feitas: " + rp);
+        });
+        return lines.join("\n");
+      }
+
+      function generateLocalFallbackReply(userText) {
+        var q = userText.toLowerCase();
+        var sessNum = state.selectedSession;
+        var list = getExercisesForSession(sessNum);
+
+        for (var i = 0; i < list.length; i++) {
+          var ex = list[i];
+          var keywords = ex.name.toLowerCase().split(" ");
+          var matched = keywords.some(function (w) {
+            return w.length > 4 && q.indexOf(w) !== -1;
+          });
+          if (matched && (q.indexOf("substit") !== -1 || q.indexOf("trocar") !== -1 || q.indexOf("dor") !== -1 || q.indexOf("alternativa") !== -1)) {
+            return "🔄 " + ex.altOffline + "\n\n💡 Dica: Mantenha 3 séries com 2 repetições na reserva e cadência controlada (3s na descida).";
+          }
+        }
+
+        if (q.indexOf("substit") !== -1 || q.indexOf("trocar") !== -1 || q.indexOf("ombro") !== -1 || q.indexOf("lombar") !== -1) {
+          var allAlts = list.map(function (item) {
+            return "• " + item.name + ":\n  " + item.altOffline;
+          }).join("\n\n");
+          return "Aqui estão as substituições seguras para a Sessão #" + sessNum + " usando apenas seus equipamentos:\n\n" + allAlts;
+        }
+
+        if (q.indexOf("carga") !== -1 || q.indexOf("peso") !== -1 || q.indexOf("ajustar") !== -1) {
+          return "📈 Regra de ajuste de cargas para seu ciclo de 6 semanas:\n\n" +
+            "• Sessões 1 a 8 (Adaptação): Mantenha a carga inicial onde você fecha 10–12 repetições sobrando 2 reps limpas.\n" +
+            "• Sessões 9 a 24 (Progressão): Quando bater o teto (12 reps) nas 3 séries com boa postura, suba 1 kg a 2 kg por lado na sessão seguinte.\n" +
+            "• Se sentir queda de disposição, reduza 1 kg e foque na descida lenta de 3 segundos.";
+        }
+
+        if (q.indexOf("barra") !== -1 || q.indexOf("biceps") !== -1 || q.indexOf("bíceps") !== -1 || q.indexOf("peito") !== -1) {
+          return "💪 Estratégia para Peito, Bíceps e Barra Fixa:\n\n" +
+            "1. No Full Body A, priorize amplitude total no Supino Reto e na Rosca Direta sem balançar o tronco.\n" +
+            "2. No Full Body B, use a fita de suspensão presa na barra da porta com pegada supinada (palmas para você) na Remada Australiana — isso transfere força direta para puxar seu peso na barra fixa.\n" +
+            "3. A Rosca Martelo fortalece o braquial e o antebraço, aumentando seu tempo de pegada na barra.";
+        }
+
+        return "🤖 Estou operando no Modo Guia Local (offline). Para respostas personalizadas sobre qualquer dúvida específica, cole sua API Key gratuita do Google AI Studio na caixa abaixo.\n\n" +
+          "Enquanto isso, posso te ajudar imediatamente com:\n" +
+          "• Substituições de exercícios da Sessão #" + sessNum + " (ex.: 'substituir supino' ou 'substituir stiff')\n" +
+          "• Ajuste de cargas e progressão para barra fixa.";
+      }
+
+      function renderAiChat() {
+        var box = document.getElementById("aiChatBox");
+        var badge = document.getElementById("aiConnectionBadge");
+        var keyInput = document.getElementById("geminiApiKeyInput");
+        if (!box) return;
+
+        if (keyInput && document.activeElement !== keyInput) {
+          keyInput.value = state.apiKey || "";
+        }
+
+        if (badge) {
+          if (state.apiKey) {
+            badge.className = "ai-status-pill ai-online";
+            badge.textContent = "🟢 Gemini 2.5 Flash Conectado";
+          } else {
+            badge.className = "ai-status-pill ai-offline-mode";
+            badge.textContent = "⚡ Modo Guia Local (Cole API Key abaixo para IA completa)";
+          }
+        }
+
+        box.innerHTML = state.chatHistory.map(function (m) {
+          var cls = m.role === "user" ? "msg msg-user" : "msg msg-ai";
+          return '<div class="' + cls + '">' + escapeHtml(m.text) + "</div>";
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sendAiMessage(customText) {
+        var input = document.getElementById("aiUserInput");
+        var text = (customText || (input ? input.value : "")).trim();
+        if (!text) return;
+
+        if (!customText && input) input.value = "";
+
+        state.chatHistory.push({ role: "user", text: text });
+        saveState();
+        renderAiChat();
+
+        if (!state.apiKey) {
+          var localReply = generateLocalFallbackReply(text);
+          state.chatHistory.push({ role: "ai", text: localReply });
+          saveState();
+          renderAiChat();
+          return;
+        }
+
+        state.chatHistory.push({ role: "ai", text: "⏳ Analisando sua ficha e preparando resposta..." });
+        renderAiChat();
+
+        var systemPrompt =
+          "Você é um treinador físico especialista em calistenia e musculação caseira. " +
+          "Responda de forma prática, direta e encorajadora em português do Brasil.\n\n" +
+          buildWorkoutContextText();
+
+        var url = "[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=)" + encodeURIComponent(state.apiKey);
+
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: systemPrompt + "\n\nPergunta do aluno: " + text }]
+              }
+            ]
+          })
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            state.chatHistory.pop();
+            if (result.ok && result.data && result.data.candidates && result.data.candidates[0] && result.data.candidates[0].content) {
+              var parts = result.data.candidates[0].content.parts || [];
+              var reply = parts.map(function (p) { return p.text || ""; }).join("\n").trim();
+              state.chatHistory.push({ role: "ai", text: reply || "Sem resposta retornada." });
+            } else {
+              var errMsg = (result.data && result.data.error && result.data.error.message) || "Erro de conexão ou chave inválida.";
+              state.chatHistory.push({
+                role: "ai",
+                text: "⚠️ Não foi possível consultar o Gemini online (" + errMsg + ").\n\nResposta local:\n" + generateLocalFallbackReply(text)
+              });
+            }
+            saveState();
+            renderAiChat();
+          })
+          .catch(function () {
+            state.chatHistory.pop();
+            state.chatHistory.push({
+              role: "ai",
+              text: "📡 Sem conexão com a internet no momento. Resposta do Modo Guia Local:\n\n" + generateLocalFallbackReply(text)
+            });
+            saveState();
+            renderAiChat();
+          });
       }
 
       // Biomechanical 60 FPS Canvas Animator
@@ -1887,7 +2326,9 @@
         sData.sets[exId][setIdx] = newState;
 
         if (newState) {
-          if (navigator.vibrate) navigator.vibrate(35);
+          if (navigator.vibrate) {
+            try { navigator.vibrate(40); } catch (e) {}
+          }
           startTimer(ex.type === "prancha" ? 40 : 60);
         }
 
@@ -1914,6 +2355,7 @@
           list.forEach(function (ex) {
             sData.sets[ex.id] = [true, true, true];
           });
+          playFinishTripleBeep();
           showToast("✅ Sessão #" + sessNum + " marcada como concluída!");
         } else {
           sData.completedDate = null;
@@ -1977,6 +2419,13 @@
             "</button>";
         }
         scroller.innerHTML = html;
+
+        var activePill = scroller.querySelector(".sess-pill.selected");
+        if (activePill && activePill.scrollIntoView) {
+          try {
+            activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          } catch (e) {}
+        }
       }
 
       function renderCurrentWorkout() {
@@ -2004,7 +2453,7 @@
         document.getElementById("currentSessionDateInfo").textContent = infoText;
 
         var btnDone = document.getElementById("btnCompleteSession");
-        btnDone.textContent = sData.done ? "↩️ Desmarcar Sessão" : "✅ Concluir Sessão";
+        btnDone.textContent = sData.done ? "↩️ Desmarcar" : "✅ Concluir";
 
         var warmItems = document.querySelectorAll(".warm-item");
         warmItems.forEach(function (el, idx) {
@@ -2031,6 +2480,8 @@
               "</button>";
           }
 
+          var timerHint = ex.type === "prancha" ? "40s" : "60s";
+
           return (
             '<article class="ex-card ' + (exDone ? "ex-complete" : "") + '">' +
               '<div class="ex-head">' +
@@ -2039,9 +2490,14 @@
                   '<h3 class="ex-title">' + ex.name + "</h3>" +
                   '<div class="ex-meta">' + ex.sets + " séries • " + ex.reps + " • Sugestão: " + ex.defaultLoad + "</div>" +
                 "</div>" +
-                '<button type="button" class="btn btn-accent btn-sm" data-action="open-exec" data-ex="' + ex.id + '">' +
-                  "🎬 Execução" +
-                "</button>" +
+                '<div class="ex-head-actions">' +
+                  '<button type="button" class="btn btn-ai btn-sm" data-action="ask-ai-ex" data-ex="' + ex.id + '" title="Substituir ou ajustar com IA">' +
+                    "🤖 IA" +
+                  "</button>" +
+                  '<button type="button" class="btn btn-accent btn-sm" data-action="open-exec" data-ex="' + ex.id + '">' +
+                    "🎬 Ver" +
+                  "</button>" +
+                "</div>" +
               "</div>" +
               '<div class="ex-controls">' +
                 '<div class="input-group">' +
@@ -2054,7 +2510,7 @@
                 "</div>" +
               "</div>" +
               '<div class="sets-row">' +
-                '<span class="sets-label">Séries concluídas (inicia 60s):</span>' +
+                '<span class="sets-label">Séries concluídas (inicia ' + timerHint + ' + bipe):</span>' +
                 '<div class="sets-balls">' + balls + "</div>" +
               "</div>" +
             "</article>"
@@ -2086,10 +2542,12 @@
         renderSessionScroller();
         renderCurrentWorkout();
         renderHistoryTab();
+        renderAiChat();
+        updateSoundButtonUI();
       }
 
       function switchTab(tabName) {
-        ["workout", "history", "guide"].forEach(function (t) {
+        ["workout", "ai", "history", "guide"].forEach(function (t) {
           var sec = document.getElementById("tab-" + t);
           if (sec) {
             if (t === tabName) sec.classList.remove("hidden");
@@ -2100,6 +2558,7 @@
           if (btn.getAttribute("data-tab") === tabName) btn.classList.add("active");
           else btn.classList.remove("active");
         });
+        if (tabName === "ai") renderAiChat();
       }
 
       function downloadFile(filename, content, mime) {
@@ -2160,7 +2619,7 @@
         };
 
         var swCode =
-          "const CACHE_NAME = 'fullbody-6s-v3';\n" +
+          "const CACHE_NAME = 'fullbody-6s-cache';\n" +
           "const ASSETS = ['./', './index.html', './manifest.json'];\n" +
           "self.addEventListener('install', e => {\n" +
           "  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));\n" +
@@ -2170,7 +2629,14 @@
           "  e.waitUntil(self.clients.claim());\n" +
           "});\n" +
           "self.addEventListener('fetch', e => {\n" +
-          "  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));\n" +
+          "  if (e.request.url.includes('generativelanguage.googleapis.com')) return;\n" +
+          "  e.respondWith(\n" +
+          "    fetch(e.request).then(res => {\n" +
+          "      const copy = res.clone();\n" +
+          "      caches.open(CACHE_NAME).then(c => c.put(e.request, copy));\n" +
+          "      return res;\n" +
+          "    }).catch(() => caches.match(e.request))\n" +
+          "  );\n" +
           "});\n";
 
         downloadFile("manifest.json", JSON.stringify(manifestObj, null, 2), "application/json");
@@ -2179,7 +2645,7 @@
         }, 500);
       }
 
-      // 1. Register Event Listeners FIRST before anything else
+      // 1. Register Event Listeners FIRST
       document.addEventListener("click", function (e) {
         var target = e.target.closest("[data-action]");
         if (!target) return;
@@ -2189,6 +2655,17 @@
           triggerInstall();
         } else if (action === "toggle-wake") {
           toggleWakeLock();
+        } else if (action === "toggle-sound") {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          updateSoundButtonUI();
+          if (state.soundEnabled) {
+            unlockAudioContext();
+            playTone(880, 120, 0.24);
+            showToast("🔊 Bipes sonoros ativados!");
+          } else {
+            showToast("🔇 Bipes silenciados.");
+          }
         } else if (action === "switch-tab") {
           switchTab(target.getAttribute("data-tab"));
         } else if (action === "select-session") {
@@ -2225,6 +2702,36 @@
           renderAll();
         } else if (action === "open-exec") {
           openExecModal(target.getAttribute("data-ex"));
+        } else if (action === "ask-ai-ex") {
+          var qExId = target.getAttribute("data-ex");
+          var list = getExercisesForSession(state.selectedSession);
+          var foundEx = list.find(function (item) { return item.id === qExId; });
+          switchTab("ai");
+          if (foundEx) {
+            sendAiMessage("Quais são as melhores opções para substituir ou ajustar o exercício '" + foundEx.name + "' na sessão de hoje usando meus equipamentos?");
+          }
+        } else if (action === "send-ai") {
+          sendAiMessage();
+        } else if (action === "ai-quick") {
+          sendAiMessage(target.getAttribute("data-prompt"));
+        } else if (action === "clear-ai-chat") {
+          state.chatHistory = [
+            { role: "ai", text: "Histórico limpo! Como posso ajustar seu treino de hoje?" }
+          ];
+          saveState();
+          renderAiChat();
+        } else if (action === "save-api-key") {
+          var k = document.getElementById("geminiApiKeyInput").value.trim();
+          state.apiKey = k;
+          saveState();
+          renderAiChat();
+          showToast(k ? "✅ Chave Gemini salva no aparelho!" : "Chave vazia.");
+        } else if (action === "remove-api-key") {
+          state.apiKey = "";
+          document.getElementById("geminiApiKeyInput").value = "";
+          saveState();
+          renderAiChat();
+          showToast("Chave removida.");
         } else if (action === "close-exec-modal") {
           closeExecModal();
         } else if (action === "save-custom-yt") {
@@ -2263,6 +2770,9 @@
           downloadDataUrl("logo-fullbody-6s.png", ICON_512_PNG);
         } else if (action === "export-backup") {
           downloadFile("backup_treino_fullbody.json", JSON.stringify(state, null, 2), "application/json");
+        } else if (action === "trigger-import") {
+          var inp = document.getElementById("importBackupInput");
+          if (inp) inp.click();
         } else if (action === "reset-all") {
           if (confirm("Tem certeza que deseja apagar todo o histórico de treinos e cargas?")) {
             localStorage.removeItem(STORAGE_KEY);
@@ -2296,6 +2806,36 @@
           sData.reps[exId] = el.value;
         }
         saveState();
+      });
+
+      document.addEventListener("change", function (e) {
+        if (e.target && e.target.id === "importBackupInput") {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var imported = JSON.parse(ev.target.result);
+              if (imported && typeof imported === "object" && imported.sessions) {
+                state.startDate = imported.startDate || state.startDate;
+                state.selectedSession = imported.selectedSession || state.selectedSession;
+                state.sessions = imported.sessions || {};
+                state.customYt = imported.customYt || state.customYt;
+                state.warmups = Array.isArray(imported.warmups) ? imported.warmups : state.warmups;
+                if (typeof imported.soundEnabled === "boolean") state.soundEnabled = imported.soundEnabled;
+                if (imported.apiKey) state.apiKey = imported.apiKey;
+                saveState();
+                renderAll();
+                showToast("✅ Backup restaurado com sucesso!");
+              } else {
+                showToast("Arquivo JSON inválido.");
+              }
+            } catch (err) {
+              showToast("Erro ao ler o arquivo de backup.");
+            }
+          };
+          reader.readAsText(file);
+        }
       });
 
       // 2. Apply Dynamic Icons safely
